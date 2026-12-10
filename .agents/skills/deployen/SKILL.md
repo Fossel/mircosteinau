@@ -26,7 +26,8 @@ Der Host-Nginx auf dem Server terminiert HTTPS für `www.mircosteinau.de` (ohne 
 1. `npm run verify` muss grün sein.
 2. Änderungen laufen über Issue, `feature/<nr>-…`-Branch und PR nach `develop`
    (Skill `ticket-umsetzen`).
-3. **Nicht selbst mergen.** Mirco merged die PRs und bringt `develop` selbst nach `main`;
+3. **Nicht selbst mergen.** Mirco merged die PRs und bringt `develop` selbst nach `main`, per
+   „Create a merge commit“ (nicht „Rebase and merge“, sonst laufen `main` und `develop` auseinander);
    das Deployment startet dann automatisch.
    Ein manueller Neustart ohne Code-Änderung geht über „Run workflow“ beim Workflow „Deploy“
    (`workflow_dispatch`), nur auf Mircos Wunsch.
