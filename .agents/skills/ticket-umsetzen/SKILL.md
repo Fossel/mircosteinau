@@ -1,6 +1,6 @@
 ---
 name: ticket-umsetzen
-description: Setzt jede neue Aufgabe von Mirco nach festem Ablauf um – Ticket in tickets/ anlegen, Branch feature/NN-… von develop, umsetzen mit Vitest-Tests, AAA prüfen, Pull Request nach develop, danach Review mit pr-review. Verwenden bei jeder Änderungs- oder Feature-Anfrage („bau…“, „ändere…“, „füg … hinzu“).
+description: Setzt jede neue Aufgabe von Mirco nach festem Ablauf um – Ticket in tickets/ anlegen, Branch feature/NN-… von develop, umsetzen mit Vitest-Tests, AAA prüfen, auf develop rebasen, Pull Request nach develop, danach Review mit pr-review. Verwenden bei jeder Änderungs- oder Feature-Anfrage („bau…“, „ändere…“, „füg … hinzu“).
 ---
 
 # Ticket umsetzen
@@ -39,7 +39,15 @@ Ticket-Datei als ersten Commit auf dem Branch committen (Status `in Arbeit`).
 - Passende Fach-Skills nutzen: `projekt-hinzufuegen`, `profil-aktualisieren`.
 - Commits klein, Nachricht auf Deutsch, z. B. „Kontakt-E-Mail auf der Startseite eintragen“.
 
-## 4. Prüfen
+## 4. Rebasen und prüfen
+
+Es wird nur gerebased, nie gemergt (keine Merge-Commits):
+
+```bash
+git fetch origin
+git rebase origin/develop          # Konflikte lösen, git rebase --continue
+git push --force-with-lease        # nur auf den eigenen feature/-Branch
+```
 
 ```bash
 npm run format
@@ -69,6 +77,8 @@ demselben Branch beheben, erneut prüfen, Ergebnis als Kommentar in den PR schre
 
 ## Nie
 
-- Direkt auf `develop` oder `main` pushen.
-- Einen PR selbst mergen. Mirco merged; `develop` → `main` (live) macht Mirco selbst.
+- Direkt auf `develop` oder `main` pushen oder dort force-pushen.
+- `develop` in den Feature-Branch mergen (immer rebasen).
+- Einen PR selbst mergen. Mirco übernimmt per „Rebase and merge“; `develop` → `main` (live)
+  macht Mirco selbst.
 - Tests abschalten, überspringen (`it.skip`, `xit`) oder Prüfungen lockern, um grün zu werden.
