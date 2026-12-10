@@ -1,0 +1,14 @@
+#!/bin/sh
+# Vor jedem Push: Tests laufen lassen, damit kein roter Stand auf GitHub (und damit live) landet.
+set -eu
+
+repository_root="$(git rev-parse --show-toplevel)"
+cd "$repository_root"
+
+if [ -n "${NVM_DIR:-}" ] && [ -s "$NVM_DIR/nvm.sh" ]; then
+  . "$NVM_DIR/nvm.sh"
+  nvm use --silent >/dev/null
+fi
+
+echo "Starte Tests vor dem Push …"
+npm test --silent

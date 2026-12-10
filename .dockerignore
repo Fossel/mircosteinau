@@ -1,0 +1,9 @@
+node_modules
+dist
+.angular
+.git
+.github
+.claude
+coverage
+*.md
+!src/content/**/*.md

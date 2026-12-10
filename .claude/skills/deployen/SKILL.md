@@ -1,0 +1,50 @@
+---
+name: deployen
+description: Bringt Änderungen an mircosteinau.de live und prüft oder repariert das Deployment (GitHub Actions → SSH → Docker auf dem netcup-V-Server). Verwenden bei „deploy“, „mach es live“, „ist die Seite online?“, „Deploy ist rot“.
+---
+
+# Deployen
+
+## So funktioniert es
+
+```text
+Pull Request nach main ──(Mirco merged)──► Push auf main
+  └─► .github/workflows/deploy.yml
+        1. verify: npm ci, check, test, build
+        2. deploy: SSH auf den V-Server → /opt/mircosteinau
+           git reset --hard origin/main → docker compose up -d --build
+           → wartet auf http://127.0.0.1:8090/healthz
+```
+
+Der Host-Nginx auf dem Server terminiert HTTPS für `mircosteinau.de` und leitet auf
+`127.0.0.1:8090`. Einmalige Einrichtung: `docs/DEPLOYMENT.md`.
+
+## Änderung live bringen
+
+1. `npm run verify` muss grün sein.
+2. Branch pushen, Pull Request nach `main` öffnen.
+3. **Nicht selbst mergen.** Mirco merged; das Deployment startet dann automatisch.
+   Ein manueller Neustart ohne Code-Änderung geht über „Run workflow“ beim Workflow „Deploy“
+   (`workflow_dispatch`), nur auf Mircos Wunsch.
+
+## Status prüfen
+
+```bash
+gh api "repos/Fossel/mircosteinau/actions/runs?branch=main&per_page=5" \
+  --jq '.workflow_runs[] | [.name, .status, .conclusion, .head_sha[0:7], .html_url] | @tsv'
+curl -sI https://mircosteinau.de | head -1
+```
+
+## Fehler finden
+
+| Symptom | Ursache / Lösung |
+| --- | --- |
+| Warnung „Deployment übersprungen“ | Repository-Secrets `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY` fehlen (Settings → Secrets and variables → Actions) |
+| `verify` rot | lokal `npm run verify` ausführen und Fehler beheben |
+| Build meldet fehlenden CSP-Hash | genannten Hash in `docker/nginx.conf` bei `script-src` eintragen |
+| `Permission denied (publickey)` | Public Key fehlt in `~/.ssh/authorized_keys` des Deploy-Users |
+| `git fetch` scheitert auf dem Server | Deploy-Key des Servers fehlt im GitHub-Repo (Settings → Deploy keys) |
+| Health-Check läuft in Timeout | auf dem Server `cd /opt/mircosteinau && docker compose logs --tail=100` |
+| Seite 502 | Container läuft nicht: `docker compose ps`; Port 8090 in Host-Nginx und Compose gleich? |
+
+Befehle auf dem Server führt Mirco aus (oder du per SSH nur mit seinem ausdrücklichen OK).

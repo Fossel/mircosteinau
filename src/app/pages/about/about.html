@@ -1,0 +1,88 @@
+<header>
+  <p class="font-mono text-sm text-emerald-400">// über mich</p>
+  <h1 class="mt-1 text-4xl font-extrabold tracking-tight text-white">Über mich</h1>
+</header>
+
+<div class="mt-8 max-w-3xl space-y-5 text-lg leading-relaxed text-slate-300">
+  @for (paragraph of profile.about; track $index) {
+    <p>
+      <span [class.placeholder]="paragraph | isPlaceholder">{{ paragraph }}</span>
+    </p>
+  }
+</div>
+
+<section class="mt-16" aria-labelledby="career-title">
+  <h2 id="career-title" class="text-2xl font-bold text-white">Werdegang</h2>
+  <ol class="mt-6 space-y-8 border-l border-white/10 pl-6">
+    @for (entry of profile.career; track $index) {
+      <li class="relative">
+        <span
+          class="absolute top-1.5 -left-[1.95rem] size-3 rounded-full bg-emerald-400 ring-4 ring-slate-950"
+          aria-hidden="true"
+        ></span>
+        <p class="font-mono text-sm text-slate-500">
+          <span [class.placeholder]="entry.period | isPlaceholder">{{ entry.period }}</span>
+        </p>
+        <h3 class="mt-1 text-lg font-semibold text-white">
+          <span [class.placeholder]="entry.title | isPlaceholder">{{ entry.title }}</span>
+        </h3>
+        <p class="text-sm text-emerald-300">
+          <span [class.placeholder]="entry.place | isPlaceholder">{{ entry.place }}</span>
+        </p>
+        <p class="mt-2 max-w-2xl text-slate-400">
+          <span [class.placeholder]="entry.description | isPlaceholder">{{
+            entry.description
+          }}</span>
+        </p>
+      </li>
+    }
+  </ol>
+</section>
+
+<section class="mt-16" aria-labelledby="skills-title">
+  <h2 id="skills-title" class="text-2xl font-bold text-white">Skills</h2>
+  <dl class="mt-6 grid gap-6 sm:grid-cols-2">
+    @for (group of profile.skills; track group.name) {
+      <div>
+        <dt class="font-semibold text-white">{{ group.name }}</dt>
+        <dd class="mt-2 flex flex-wrap gap-2">
+          @for (item of group.items; track item) {
+            <span class="rounded-full bg-slate-800 px-3 py-1 font-mono text-xs text-slate-300">{{
+              item
+            }}</span>
+          }
+        </dd>
+      </div>
+    }
+  </dl>
+</section>
+
+<section
+  id="kontakt"
+  class="mt-16 scroll-mt-24 rounded-2xl border border-white/10 bg-white/[0.03] p-8"
+  aria-labelledby="contact-title"
+>
+  <h2 id="contact-title" class="text-2xl font-bold text-white">Kontakt</h2>
+  <ul class="mt-4 space-y-2">
+    <li>
+      @if (profile.email | isPlaceholder) {
+        <span class="placeholder">{{ profile.email }}</span>
+      } @else {
+        <a [href]="'mailto:' + profile.email" class="text-emerald-300 hover:text-emerald-200">{{
+          profile.email
+        }}</a>
+      }
+    </li>
+    @for (link of profile.links; track link.label) {
+      <li>
+        @if (link.label | isPlaceholder) {
+          <span class="placeholder">{{ link.label }}</span>
+        } @else {
+          <a [href]="link.url" class="text-emerald-300 hover:text-emerald-200"
+            >{{ link.label }} ↗</a
+          >
+        }
+      </li>
+    }
+  </ul>
+</section>

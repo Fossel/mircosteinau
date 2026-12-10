@@ -1,0 +1,51 @@
+<a
+  href="#inhalt"
+  class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-emerald-400 focus:px-3 focus:py-2 focus:text-slate-950"
+  >Zum Inhalt springen</a
+>
+
+<header class="sticky top-0 z-40 border-b border-white/5 bg-slate-950/80 backdrop-blur">
+  <nav
+    class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4"
+    aria-label="Hauptnavigation"
+  >
+    <a routerLink="/" class="group flex items-center gap-2 font-semibold text-white">
+      <span
+        class="grid size-8 place-items-center rounded-lg bg-emerald-400 font-mono text-sm font-bold text-slate-950 transition group-hover:rotate-6"
+        aria-hidden="true"
+        >MS</span
+      >
+      <span class="hidden sm:inline">{{ profile.name }}</span>
+    </a>
+    <ul class="flex items-center gap-1 text-sm">
+      @for (item of nav; track item.path) {
+        <li>
+          <a
+            [routerLink]="item.path"
+            routerLinkActive="text-emerald-300 bg-white/5"
+            ariaCurrentWhenActive="page"
+            class="rounded-md px-3 py-2 text-slate-300 transition hover:bg-white/5 hover:text-white"
+            >{{ item.label }}</a
+          >
+        </li>
+      }
+    </ul>
+  </nav>
+</header>
+
+<main id="inhalt" class="mx-auto max-w-5xl px-5 py-12 sm:py-16">
+  <router-outlet />
+</main>
+
+<footer class="border-t border-white/5">
+  <div
+    class="mx-auto flex max-w-5xl flex-col gap-3 px-5 py-8 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between"
+  >
+    <p>© {{ year }} {{ profile.name }}</p>
+    <ul class="flex flex-wrap gap-4">
+      <li><a href="https://github.com/Fossel" class="hover:text-white">GitHub</a></li>
+      <li><a routerLink="/impressum" class="hover:text-white">Impressum</a></li>
+      <li><a routerLink="/datenschutz" class="hover:text-white">Datenschutz</a></li>
+    </ul>
+  </div>
+</footer>

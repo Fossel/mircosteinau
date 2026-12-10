@@ -1,0 +1,86 @@
+name: Deploy
+
+# Jeder Push auf main geht automatisch live (gleiches Verfahren wie beim Turnierplaner):
+# Tests laufen, dann meldet sich der Workflow per SSH am V-Server an, holt den neuen Stand,
+# baut den Docker-Container neu und prüft, ob die Seite antwortet.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: mircosteinau-deploy
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    env:
+      VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_USER: ${{ secrets.VPS_USER }}
+      VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+      DEPLOY_PATH: /opt/mircosteinau
+      HTTP_PORT: '8090'
+
+    steps:
+      - name: Check secrets
+        id: secrets
+        run: |
+          if [ -z "${VPS_HOST}" ] || [ -z "${VPS_USER}" ] || [ -z "${VPS_SSH_KEY}" ]; then
+            echo "::warning::VPS_HOST, VPS_USER oder VPS_SSH_KEY fehlt – Deployment übersprungen (siehe docs/DEPLOYMENT.md)."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Prepare SSH
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          install -d -m 700 "${RUNNER_TEMP}/ssh"
+          printf '%s\n' "${VPS_SSH_KEY}" > "${RUNNER_TEMP}/ssh/id_ed25519"
+          chmod 600 "${RUNNER_TEMP}/ssh/id_ed25519"
+          ssh-keyscan -T 10 -H "${VPS_HOST}" > "${RUNNER_TEMP}/ssh/known_hosts"
+
+      - name: Deploy
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          ssh -i "${RUNNER_TEMP}/ssh/id_ed25519" \
+            -o UserKnownHostsFile="${RUNNER_TEMP}/ssh/known_hosts" \
+            "${VPS_USER}@${VPS_HOST}" \
+            "DEPLOY_PATH='${DEPLOY_PATH}' HTTP_PORT='${HTTP_PORT}' bash -se" <<'REMOTE'
+            set -euo pipefail
+            cd "${DEPLOY_PATH}"
+            # Der Server-Checkout ist ein reines Deploy-Artefakt: immer exakt den Stand von main.
+            git fetch --prune origin main
+            git checkout main
+            git reset --hard origin/main
+            docker compose up -d --build --remove-orphans
+            docker image prune -f > /dev/null
+
+            for attempt in $(seq 1 30); do
+              if curl --fail --silent --show-error "http://127.0.0.1:${HTTP_PORT}/healthz" > /dev/null; then
+                echo "Deploy erfolgreich: $(git log -1 --format='%h %s')"
+                exit 0
+              fi
+              sleep 2
+            done
+
+            docker compose logs --tail=100
+            exit 1
+          REMOTE

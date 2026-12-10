@@ -1,0 +1,15 @@
+#!/bin/sh
+# Vor jedem Commit: Formatierung und Lint prüfen (aktivieren mit `npm run hooks:install`).
+set -eu
+
+repository_root="$(git rev-parse --show-toplevel)"
+cd "$repository_root"
+
+if [ -n "${NVM_DIR:-}" ] && [ -s "$NVM_DIR/nvm.sh" ]; then
+  # Git-Hooks laufen in einer nicht-interaktiven Shell; NVM daher explizit laden.
+  . "$NVM_DIR/nvm.sh"
+  nvm use --silent >/dev/null
+fi
+
+echo "Prüfe Formatierung und Lint-Regeln …"
+npm run --silent check
