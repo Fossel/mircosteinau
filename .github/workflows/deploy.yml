@@ -35,6 +35,8 @@ jobs:
   deploy:
     needs: verify
     runs-on: ubuntu-latest
+    # Notbremse: ein normaler Deploy dauert unter 2 Minuten.
+    timeout-minutes: 15
     env:
       VPS_HOST: ${{ secrets.VPS_HOST }}
       VPS_USER: ${{ secrets.VPS_USER }}
@@ -54,14 +56,26 @@ jobs:
           install -d -m 700 "${RUNNER_TEMP}/ssh"
           printf '%s\n' "${VPS_SSH_KEY}" > "${RUNNER_TEMP}/ssh/id_ed25519"
           chmod 600 "${RUNNER_TEMP}/ssh/id_ed25519"
-          ssh-keyscan -T 10 -H "${VPS_HOST}" > "${RUNNER_TEMP}/ssh/known_hosts"
+
+          # Nur den ed25519-Schlüssel holen: eine Verbindung statt einer je Schlüsseltyp. Viele kurz
+          # abgebrochene Verbindungen kann fail2ban sonst als Angriff werten und den Runner sperren.
+          for attempt in 1 2 3; do
+            if ssh-keyscan -T 10 -t ed25519 -H "${VPS_HOST}" > "${RUNNER_TEMP}/ssh/known_hosts" \
+              && [ -s "${RUNNER_TEMP}/ssh/known_hosts" ]; then
+              break
+            fi
+            if [ "${attempt}" = 3 ]; then
+              echo "::error::Server-Schlüssel von ${VPS_HOST} nicht erreichbar (Firewall oder fail2ban?)."
+              exit 1
+            fi
+            sleep 15
+          done
 
       - name: Deploy
         run: |
-          ssh -i "${RUNNER_TEMP}/ssh/id_ed25519" \
-            -o UserKnownHostsFile="${RUNNER_TEMP}/ssh/known_hosts" \
-            "${VPS_USER}@${VPS_HOST}" \
-            "DEPLOY_PATH='${DEPLOY_PATH}' HTTP_PORT='${HTTP_PORT}' bash -se" <<'REMOTE'
+          set -uo pipefail
+          # Remote-Skript in eine Datei, damit ein zweiter Versuch es erneut senden kann.
+          cat > "${RUNNER_TEMP}/remote.sh" <<'REMOTE'
             set -euo pipefail
             cd "${DEPLOY_PATH}"
             # Der Server-Checkout ist ein reines Deploy-Artefakt: immer exakt den Stand von main.
@@ -82,3 +96,28 @@ jobs:
             docker compose logs --tail=100
             exit 1
           REMOTE
+
+          # Tote Verbindungen brechen nach spätestens etwa einer Minute ab, statt endlos zu warten.
+          ssh_deploy() {
+            ssh -i "${RUNNER_TEMP}/ssh/id_ed25519" \
+              -o UserKnownHostsFile="${RUNNER_TEMP}/ssh/known_hosts" \
+              -o BatchMode=yes \
+              -o ConnectTimeout=20 \
+              -o ServerAliveInterval=15 \
+              -o ServerAliveCountMax=4 \
+              "${VPS_USER}@${VPS_HOST}" \
+              "DEPLOY_PATH='${DEPLOY_PATH}' HTTP_PORT='${HTTP_PORT}' bash -se" < "${RUNNER_TEMP}/remote.sh"
+          }
+
+          # Exit-Code 255 = SSH-Verbindung gescheitert: dann noch einmal versuchen. Jeder andere
+          # Fehler (z. B. roter Health-Check) wird nicht wiederholt.
+          for attempt in 1 2; do
+            # GitHub startet bash mit -e: den Fehler abfangen, statt sofort abzubrechen.
+            status=0
+            ssh_deploy || status=$?
+            if [ "${status}" != 255 ] || [ "${attempt}" = 2 ]; then
+              exit "${status}"
+            fi
+            echo "::warning::SSH-Verbindung gescheitert, neuer Versuch in 30 Sekunden."
+            sleep 30
+          done

@@ -19,7 +19,7 @@ Certbot und der Deploy-Benutzer sind schon da.
 
 ## Reihenfolge
 
-Erst den Server einrichten und die Secrets setzen (Schritte 1 bis 5), dann den ersten Deploy von
+Erst den Server einrichten und die Secrets setzen (Schritte 1 bis 5, Absicherung in Schritt 7), dann den ersten Deploy von
 Hand starten (Schritt 6). Erst danach `develop` nach `main` bringen. Fehlen Secrets oder der
 Server-Checkout, wird der Deploy-Lauf rot.
 
@@ -125,6 +125,51 @@ gh secret set VPS_SSH_KEY -R Fossel/mircosteinau < ~/.ssh/PFAD_ZUM_DEPLOY_KEY
 
 **Actions → Deploy → Run workflow** (Branch `main`) starten. Grün heißt: Prüfungen bestanden,
 Server aktualisiert, Health-Check ok. Danach geht jeder Push auf `main` automatisch live.
+
+## 7. Server absichern
+
+SSH nur per Schlüssel, kein Root-Login. Vorher prüfen, dass die Anmeldung per Schlüssel klappt,
+und die offene Sitzung erst nach dem Test schließen:
+
+```bash
+printf 'PasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitRootLogin no\n' | sudo tee /etc/ssh/sshd_config.d/00-haertung.conf
+sudo sshd -t && sudo systemctl reload ssh
+```
+
+fail2ban sperrt IPs mit wiederholten Fehlversuchen:
+
+```bash
+sudo apt install -y fail2ban python3-systemd
+sudo tee /etc/fail2ban/jail.local > /dev/null <<'EOF2'
+[DEFAULT]
+maxretry = 5
+findtime = 10m
+bantime = 1h
+bantime.increment = true
+bantime.maxtime = 1w
+ignoreip = 127.0.0.1/8 ::1
+backend = systemd
+banaction = nftables-multiport
+banaction_allports = nftables-allports
+
+[sshd]
+enabled = true
+mode = normal
+EOF2
+sudo systemctl enable --now fail2ban && sudo systemctl restart fail2ban
+sudo fail2ban-client status sshd
+```
+
+**Wichtig: `mode = normal`, nicht `aggressive`.** `aggressive` zählt auch kurz abgebrochene
+Verbindungen. Das sperrte einmal den GitHub-Runner (wechselnde Azure-IPs) mitten im Deploy.
+Der Workflow holt deshalb nur einen Server-Schlüssel (`ssh-keyscan -t ed25519`), bricht tote
+Verbindungen nach etwa einer Minute ab und versucht es einmal erneut.
+
+Eine gesperrte IP freigeben (z. B. die eigene, oder die des Runners aus dem Deploy-Log):
+
+```bash
+sudo fail2ban-client set sshd unbanip IP_ADRESSE
+```
 
 ## Betrieb
 
