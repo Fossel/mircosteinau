@@ -28,7 +28,7 @@ Nutze sie, wenn eine Aufgabe dazu passt:
 - Projekttexte in Markdown über `marked` (Zwischenüberschriften ab `##`)
 - Helles und dunkles Design über CSS-Variablen in `src/styles.css` (Klasse `dark` am `<html>`).
   **Startdesign folgt der Systemeinstellung**, der Schalter überschreibt das (gespeichert). Beide Designs sind bewusst
-  schlicht und elegant: Hell in Grauweiß, Dunkel in Nachtblau, jeweils ein Violett-Akzent, keine
+  schlicht und elegant: Hell in sanftem Grauweiß, Dunkel in tiefem Tannengrün, jeweils ein grüner Akzent, keine
   bunten Flächen (Mircos Wunsch). Die Töne aus `src/app/shared/tones.ts` bleiben als Struktur,
   zeigen aber in beiden Designs dieselbe dezente Chip-Farbe.
 - Tests: Vitest über `ng test`
