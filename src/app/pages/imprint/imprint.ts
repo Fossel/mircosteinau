@@ -28,7 +28,9 @@ const ADDRESS: string[] = ['Vielstedter Straße 72', '27798 Hude', 'Deutschland'
         <h2 class="mb-3 text-lg font-semibold text-ink">Kontakt</h2>
         <p>
           E-Mail:
-          <span [class.placeholder]="profile.email | isPlaceholder">{{ profile.email }}</span>
+          <a class="text-accent underline" [href]="'mailto:' + profile.legalEmail">{{
+            profile.legalEmail
+          }}</a>
         </p>
       </section>
       <section class="mt-8 text-muted">
