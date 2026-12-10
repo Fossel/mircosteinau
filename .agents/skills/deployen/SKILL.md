@@ -16,8 +16,10 @@ feature/<nr>-… ──PR──► develop ──(Mirco merged develop → main)
            → wartet auf http://127.0.0.1:8090/healthz
 ```
 
-Der Host-Nginx auf dem Server terminiert HTTPS für `mircosteinau.de` und leitet auf
-`127.0.0.1:8090`. Einmalige Einrichtung: `docs/DEPLOYMENT.md`.
+Der Host-Nginx auf dem Server terminiert HTTPS für `www.mircosteinau.de` (ohne `www` → 301) und leitet auf
+`127.0.0.1:8090`. Einmalige Einrichtung: `docs/DEPLOYMENT.md`. Änderungen an
+`docker/server/mircosteinau.de.conf` übernimmt der Deploy nicht: Mirco kopiert sie von Hand
+(`docs/DEPLOYMENT.md`, „Nginx-Vorlage geändert?“).
 
 ## Änderung live bringen
 
@@ -34,7 +36,7 @@ Der Host-Nginx auf dem Server terminiert HTTPS für `mircosteinau.de` und leitet
 ```bash
 gh api "repos/Fossel/mircosteinau/actions/runs?branch=main&per_page=5" \
   --jq '.workflow_runs[] | [.name, .status, .conclusion, .head_sha[0:7], .html_url] | @tsv'
-curl -sI https://mircosteinau.de | head -1
+curl -sI https://www.mircosteinau.de | head -1
 ```
 
 ## Fehler finden
