@@ -78,7 +78,10 @@
   --deco-opacity: 0;
 }
 
-/* Dunkel: Nachtblau statt Schwarz, mit leuchtenden Pastell-Akzenten. */
+/*
+ * Dunkel: schlicht und elegant. Nachtblau statt Schwarz, ein einziger Akzent (Violett), keine
+ * bunten Flächen und keine Farbkreise. Jeder Text erreicht mindestens 7:1.
+ */
 .dark {
   color-scheme: dark;
   --page: #0f172a; /* slate-900 */
@@ -87,37 +90,38 @@
   --ink: #f8fafc;
   --muted: #cbd5e1; /* slate-300, ≥ 9.8:1 */
   --accent: #c4b5fd; /* violet-300, ≥ 7.9:1 */
-  --on-accent: #0f172a;
-  --button-from: #c4b5fd; /* violet-300 */
-  --button-to: #f9a8d4; /* pink-300 */
+  --on-accent: #0f172a; /* auf violet-300 9.6:1 */
+  --button-from: #c4b5fd; /* einfarbig violet-300 */
+  --button-to: #c4b5fd;
   --line: #334155;
   --strong-line: #c4b5fd;
-  --chip: #312e81;
-  --on-chip: #e0e7ff;
-  --violet-chip: #2e1065; /* violet-950 */
-  --on-violet-chip: #ddd6fe;
-  --sky-chip: #082f49; /* sky-950 */
-  --on-sky-chip: #bae6fd;
-  --amber-chip: #451a03; /* amber-950 */
-  --on-amber-chip: #fde68a;
-  --mint-chip: #042f2e; /* teal-950 */
-  --on-mint-chip: #99f6e4;
-  --rose-chip: #500724; /* pink-950 */
-  --on-rose-chip: #fbcfe8;
-  --hero: linear-gradient(135deg, #1e1b4b 0%, #2e1065 50%, #500724 100%);
-  --deco-1: #8b5cf6;
-  --deco-2: #ec4899;
-  --deco-3: #0ea5e9;
-  --deco-4: #f59e0b;
-  --deco-5: #14b8a6;
-  --deco-opacity: 1;
+  --chip: #334155; /* slate-700 */
+  --on-chip: #e2e8f0; /* slate-200, 8.3:1 */
+  /* Wie im hellen Design sehen alle Chips gleich aus: dezent statt bunt. */
+  --violet-chip: #334155;
+  --on-violet-chip: #e2e8f0;
+  --sky-chip: #334155;
+  --on-sky-chip: #e2e8f0;
+  --amber-chip: #334155;
+  --on-amber-chip: #e2e8f0;
+  --mint-chip: #334155;
+  --on-mint-chip: #e2e8f0;
+  --rose-chip: #334155;
+  --on-rose-chip: #e2e8f0;
+  --hero: linear-gradient(135deg, #1e293b 0%, #1e1b4b 100%); /* slate-800 → indigo-950 */
+  --deco-1: #a78bfa; /* violet-400 */
+  --deco-2: #818cf8; /* indigo-400 */
+  --deco-3: #a78bfa;
+  --deco-4: #6366f1; /* indigo-500 */
+  --deco-5: #a78bfa;
+  --deco-opacity: 0;
 }
 
 .bg-hero {
   background: var(--hero);
 }
 
-/* Farbkreise im Hintergrund: nur im dunklen Design sichtbar. */
+/* Farbkreise im Hintergrund: derzeit in beiden Designs ausgeblendet. */
 .deco-blob {
   opacity: calc(var(--deco-opacity) * 0.3);
 }
