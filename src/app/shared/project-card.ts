@@ -17,7 +17,7 @@ import { DECO_VARS, Tone } from '@shared/tones';
   template: `
     @let p = project();
     <article
-      class="relative flex h-full flex-col overflow-hidden rounded-2xl bg-surface p-6 pt-8 shadow-md ring-1 ring-line hover:shadow-xl motion-safe:transition-shadow"
+      class="focus-card relative flex h-full flex-col overflow-hidden rounded-2xl bg-surface p-6 pt-8 shadow-md ring-1 ring-line hover:shadow-xl motion-safe:transition-shadow"
     >
       <span
         class="absolute inset-x-0 top-0 h-2"

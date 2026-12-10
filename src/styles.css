@@ -56,6 +56,8 @@
   --button-to: #0f3a2b;
   --line: #d3ddd7;
   --strong-line: #174f3b;
+  --focus: #174f3b; /* Fokusrahmen, zur Fläche ≥ 7.7:1 */
+  --focus-halo: rgb(23 79 59 / 0.35); /* weicher Lichthof um den Rahmen */
   --chip: #e2e9e4;
   --on-chip: #33433c; /* 8.5:1 */
   /* Alle Chips sehen gleich aus: dezent statt bunt. */
@@ -95,6 +97,8 @@
   --button-to: #86d8b4;
   --line: #2a3e37;
   --strong-line: #86d8b4;
+  --focus: #86d8b4; /* Fokusrahmen, zur Fläche ≥ 7.2:1 */
+  --focus-halo: rgb(134 216 180 / 0.45);
   --chip: #253a33;
   --on-chip: #dbe7e1; /* 9.5:1 */
   /* Alle Chips sehen gleich aus: dezent statt bunt. */
@@ -135,6 +139,30 @@
   }
 }
 
+/*
+ * Gut sichtbarer Fokus für alle bedienbaren Elemente (WCAG 2.4.7, 2.4.13): kräftiger Rahmen plus
+ * weicher Lichthof. Bewusst außerhalb von @layer, damit Schatten-Utilities (shadow-lg …) den
+ * Lichthof nicht überschreiben.
+ */
+:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 11px var(--focus-halo);
+}
+
+/*
+ * Karten, die als Ganzes ein Link sind: Der Fokus umrahmt die ganze Karte statt nur den Titel.
+ */
+.focus-card:has(a:focus-visible) {
+  outline: 4px solid var(--focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 11px var(--focus-halo);
+}
+.focus-card a:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
 .bg-hero {
   background: var(--hero);
 }
@@ -158,11 +186,9 @@
     @apply leading-relaxed;
   }
 
-  /* Gut sichtbarer Fokus für alle bedienbaren Elemente (WCAG 2.4.7, 2.4.13). */
+  /* Leicht abgerundeter Fokus für Elemente ohne eigene Rundung (rounded-* gewinnt). */
   :focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
 
   ::selection {
