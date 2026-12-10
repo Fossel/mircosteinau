@@ -8,7 +8,7 @@ export interface PageMeta {
   /** Seitentitel ohne Namenszusatz; leer = Startseite. */
   title: string;
   description: string;
-  /** Pfad der Seite, z. B. "/blog". */
+  /** Pfad der Seite, z. B. "/projekte". */
   path: string;
   type?: 'website' | 'article';
 }

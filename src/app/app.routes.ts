@@ -11,11 +11,6 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/project-detail/project-detail').then((m) => m.ProjectDetail),
   },
-  { path: 'blog', loadComponent: () => import('./pages/blog/blog').then((m) => m.Blog) },
-  {
-    path: 'blog/:slug',
-    loadComponent: () => import('./pages/blog-post/blog-post').then((m) => m.BlogPostPage),
-  },
   {
     path: 'ueber-mich',
     loadComponent: () => import('./pages/about/about').then((m) => m.About),

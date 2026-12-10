@@ -1,24 +1,123 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
-@theme {
+/*
+ * Farben als Design-Tokens. Hell und Dunkel tauschen nur die Variablen; jede Kombination aus
+ * Text- und Hintergrundfarbe erreicht mindestens 7:1 (WCAG 2.2 AAA, 1.4.6). Neue Farben bitte
+ * nachrechnen, bevor sie verwendet werden.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
   --font-sans:
     ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono:
     ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-tint: var(--tint);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-line: var(--line);
+  --color-strong-line: var(--strong-line);
+  --color-chip: var(--chip);
+  --color-on-chip: var(--on-chip);
+}
+
+:root {
+  color-scheme: light;
+  --page: #ffffff; /* white */
+  --surface: #fafaf9; /* stone-50 */
+  --tint: #f0fdfa; /* teal-50 */
+  --ink: #0f172a; /* slate-900, 17.9:1 auf page */
+  --muted: #334155; /* slate-700, ≥ 9.9:1 auf page/surface/tint */
+  --accent: #115e59; /* teal-800, 7.6:1 auf page, 7.3:1 auf tint */
+  --on-accent: #ffffff; /* 7.6:1 auf accent */
+  --line: #e2e8f0; /* slate-200, nur Dekoration */
+  --strong-line: #475569; /* slate-600, Rahmen von Bedienelementen */
+  --chip: #ccfbf1; /* teal-100 */
+  --on-chip: #134e4a; /* teal-900, 8.4:1 auf chip */
+}
+
+.dark {
+  color-scheme: dark;
+  --page: #020617; /* slate-950 */
+  --surface: #0f172a; /* slate-900 */
+  --tint: #0f172a;
+  --ink: #f8fafc; /* slate-50, 19.3:1 */
+  --muted: #cbd5e1; /* slate-300, ≥ 12:1 */
+  --accent: #5eead4; /* teal-300, ≥ 12:1 */
+  --on-accent: #020617; /* 13.6:1 auf accent */
+  --line: #1e293b; /* slate-800, nur Dekoration */
+  --strong-line: #94a3b8; /* slate-400 */
+  --chip: #1e293b; /* slate-800 */
+  --on-chip: #e2e8f0; /* slate-200, 11.9:1 */
 }
 
 @layer base {
   html {
-    @apply scroll-smooth bg-slate-950 text-slate-200 antialiased;
+    @apply bg-page text-ink antialiased;
+  }
+
+  body {
+    @apply leading-relaxed;
+  }
+
+  /* Gut sichtbarer Fokus für alle bedienbaren Elemente (WCAG 2.4.7, 2.4.13). */
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 
   ::selection {
-    @apply bg-emerald-400/30 text-white;
+    background: var(--accent);
+    color: var(--on-accent);
   }
+
+  abbr[title] {
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+    cursor: help;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Keine Bewegung, wenn das System reduzierte Bewegung wünscht (WCAG 2.3.3). */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/* Fließtext aus Markdown: Farben aus den Tokens, Links unterstrichen. */
+.prose-site {
+  --tw-prose-body: var(--muted);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-links: var(--accent);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-bullets: var(--muted);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-quote-borders: var(--accent);
+  --tw-prose-code: var(--ink);
+  --tw-prose-counters: var(--muted);
 }
 
 /* Platzhalter, die Mirco noch füllen muss, sind auf der Seite sichtbar markiert. */
 .placeholder {
-  @apply rounded border border-dashed border-amber-400/70 bg-amber-400/10 px-1 text-amber-200;
+  @apply rounded border border-dashed border-amber-900 bg-amber-50 px-1 text-amber-900;
+}
+.dark .placeholder {
+  @apply border-amber-200 bg-amber-950 text-amber-200;
 }

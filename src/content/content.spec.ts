@@ -1,12 +1,35 @@
-import { posts } from './blog/posts';
-import { featuredProjects, findPost, findProject, sortedPosts } from './content';
+import { featuredProjects, findProject } from './content';
+import { ABBREVIATION_PATTERN, glossary, NOT_ABBREVIATIONS } from './glossary';
 import { isPlaceholder, placeholder } from './placeholder';
 import { profile } from './profile';
 import { projects } from './projects';
-import { BlogPost, Project } from './types';
+import { Project } from './types';
 
 const SLUG: RegExp = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const ISO_DATE: RegExp = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Alle Texte aus den Inhaltsdateien, die auf der Seite erscheinen. */
+function allTexts(): string[] {
+  const fromProfile: string[] = [
+    profile.role,
+    profile.location,
+    profile.tagline,
+    ...profile.about,
+    ...profile.links.map((l) => l.label),
+    ...profile.skills.flatMap((g) => [g.name, ...g.items]),
+    ...profile.career.flatMap((c) => [c.period, c.title, c.place, ...c.highlights, ...c.tech]),
+    ...profile.education.flatMap((e) => [e.period, e.title, e.place, e.note ?? '']),
+    ...profile.languages,
+  ];
+  const fromProjects: string[] = projects.flatMap((p: Project) => [
+    p.title,
+    p.summary,
+    p.body,
+    p.period,
+    ...p.tech,
+    ...p.links.map((l) => l.label),
+  ]);
+  return [...fromProfile, ...fromProjects].filter((text: string) => !isPlaceholder(text));
+}
 
 describe('Inhalte', () => {
   describe('Projekte', () => {
@@ -22,6 +45,10 @@ describe('Inhalte', () => {
         expect(p.summary.trim()).not.toBe('');
         expect(p.body.trim()).not.toBe('');
       }
+    });
+
+    it('beginnen Zwischenüberschriften im Text mit ## (Überschriften-Hierarchie)', () => {
+      for (const p of projects) expect(p.body).not.toMatch(/^#(?!#)|^#{4,}/m);
     });
 
     it('verlinken nur auf https-Adressen', () => {
@@ -40,37 +67,42 @@ describe('Inhalte', () => {
     });
   });
 
-  describe('Blogposts', () => {
-    it('haben eindeutige Slugs und gültige Daten', () => {
-      const slugs: string[] = posts.map((p: BlogPost) => p.slug);
-      expect(new Set(slugs).size).toBe(slugs.length);
-      for (const post of posts) {
-        expect(post.slug).toMatch(SLUG);
-        expect(post.date).toMatch(ISO_DATE);
-        expect(Number.isNaN(Date.parse(post.date))).toBe(false);
-      }
+  describe('Profil', () => {
+    it('hat Name, Rolle, Werdegang und Ausbildung', () => {
+      expect(profile.name).toBe('Mirco Steinau');
+      expect(profile.role).not.toBe('');
+      expect(profile.career.length).toBeGreaterThan(0);
+      expect(profile.education.length).toBeGreaterThan(0);
     });
 
-    it('binden den Markdown-Text der Datei ein', () => {
-      for (const post of posts) expect(post.body.length).toBeGreaterThan(100);
+    it('nennt keine privaten Kontaktdaten außer der Kontakt-E-Mail', () => {
+      const text: string = JSON.stringify(profile);
+      expect(text).not.toMatch(/\b0\d{3}[\s/-]?\d{5,}/); // Telefonnummer
+      expect(text).not.toMatch(/geboren|Geburtsdatum|verheiratet/i);
     });
 
-    it('werden neueste zuerst sortiert', () => {
-      const dates: string[] = sortedPosts().map((p: BlogPost) => p.date);
-      expect(dates).toEqual([...dates].sort().reverse());
-    });
-
-    it('lassen sich per Slug finden', () => {
-      expect(findPost(posts[0].slug)).toBe(posts[0]);
-      expect(findPost('gibt-es-nicht')).toBeUndefined();
+    it('hat eindeutige Linktexte (WCAG 2.4.9)', () => {
+      const labels: string[] = profile.links.map((l) => l.label);
+      expect(new Set(labels).size).toBe(labels.length);
     });
   });
 
-  describe('Profil', () => {
-    it('hat Name, Rolle und Skills', () => {
-      expect(profile.name).toBe('Mirco Steinau');
-      expect(profile.role).not.toBe('');
-      expect(profile.skills.length).toBeGreaterThan(0);
+  describe('Abkürzungen (WCAG 3.1.4)', () => {
+    it('sind alle im Glossar erklärt', () => {
+      const missing: Set<string> = new Set<string>();
+      for (const text of allTexts()) {
+        for (const match of text.matchAll(ABBREVIATION_PATTERN)) {
+          if (!glossary[match[0]] && !NOT_ABBREVIATIONS.includes(match[0])) missing.add(match[0]);
+        }
+      }
+      expect([...missing]).toEqual([]);
+    });
+
+    it('erkennt typische Abkürzungen', () => {
+      const found: string[] = [
+        ...'MCP, NgRx, RxJS, HTML5 und SEO – aber nicht TypeScript'.matchAll(ABBREVIATION_PATTERN),
+      ].map((m) => m[0]);
+      expect(found).toEqual(['MCP', 'NgRx', 'RxJS', 'HTML5', 'SEO']);
     });
   });
 

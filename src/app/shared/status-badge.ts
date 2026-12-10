@@ -2,23 +2,24 @@ import { Component, computed, input, InputSignal, Signal } from '@angular/core';
 import { ProjectStatus } from '../../content/types';
 
 const LABELS: Record<ProjectStatus, string> = {
-  live: 'Live',
+  live: 'Online',
   'in-arbeit': 'In Arbeit',
   archiviert: 'Archiviert',
 };
 
+/** Alle Farbpaare ≥ 8.8:1 (hell) bzw. ≥ 10:1 (dunkel). */
 const STYLES: Record<ProjectStatus, string> = {
-  live: 'bg-emerald-400/10 text-emerald-300 ring-emerald-400/30',
-  'in-arbeit': 'bg-sky-400/10 text-sky-300 ring-sky-400/30',
-  archiviert: 'bg-slate-400/10 text-slate-400 ring-slate-400/30',
+  live: 'bg-emerald-50 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200',
+  'in-arbeit': 'bg-sky-50 text-sky-900 dark:bg-sky-950 dark:text-sky-200',
+  archiviert: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200',
 };
 
 @Component({
   selector: 'ms-status-badge',
   template: `<span
-    class="inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-xs font-medium ring-1"
+    class="inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-sm font-semibold"
     [class]="style()"
-    >{{ label() }}</span
+    ><span class="sr-only">Status: </span>{{ label() }}</span
   >`,
 })
 export class StatusBadge {

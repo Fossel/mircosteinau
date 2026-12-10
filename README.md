@@ -1,7 +1,7 @@
 # mircosteinau.de
 
 Persönliche Webseite von Mirco Steinau, Full-Stack-Entwickler. Angular mit statischem
-Prerendering, Tailwind CSS, Push-to-Deploy auf einen netcup-V-Server und AI Skills für die Pflege
+Prerendering, Tailwind CSS, hellem und dunklem Design, barrierefrei nach WCAG 2.2 AAA, Push-to-Deploy auf einen netcup-V-Server und AI Skills für die Pflege
 mit Claude Code.
 
 ## Schnellstart
@@ -17,14 +17,14 @@ npm start               # http://localhost:4200
 
 Alle Inhalte liegen in `src/content/`:
 
-- `profile.ts`: Über mich, Skills, Werdegang, Kontakt
+- `profile.ts`: Über mich, Werdegang, Ausbildung, Kenntnisse, Kontakt
 - `projects.ts`: Projekte
-- `blog/`: Blogposts als Markdown + Verzeichnis `posts.ts`
+- `glossary.ts`: ausgeschriebene Abkürzungen (Barrierefreiheit)
 
 Am einfachsten mit Claude Code im Repo, zum Beispiel:
 
 > Füg mein Projekt aquariumhelfer.de hinzu.
-> Schreib einen Blogpost über unser Docker-Deployment.
+> Ich habe einen neuen Job, aktualisiere meinen Werdegang.
 > Welche Platzhalter sind noch offen?
 
 Die passenden Skills liegen in `.claude/skills/`, die Regeln in `CLAUDE.md`.

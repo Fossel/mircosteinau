@@ -1,7 +1,17 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Component, DestroyRef, DOCUMENT, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {
+  Event,
+  NavigationEnd,
+  Router,
+  RouterLink,
+  RouterLinkActive,
+  RouterOutlet,
+} from '@angular/router';
+import { filter } from 'rxjs';
 import { profile } from '../content/content';
 import { Profile } from '../content/types';
+import { ThemeToggle } from './shared/theme-toggle';
 
 interface NavItem {
   label: string;
@@ -10,7 +20,7 @@ interface NavItem {
 
 @Component({
   selector: 'ms-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, ThemeToggle],
   templateUrl: './app.html',
 })
 export class App {
@@ -18,7 +28,26 @@ export class App {
   protected readonly year: number = new Date().getFullYear();
   protected readonly nav: NavItem[] = [
     { label: 'Projekte', path: '/projekte' },
-    { label: 'Blog', path: '/blog' },
     { label: 'Über mich', path: '/ueber-mich' },
   ];
+
+  constructor() {
+    const document: Document = inject(DOCUMENT);
+    let firstNavigation: boolean = true;
+    // Nach einem Seitenwechsel springt der Fokus auf den Inhalt, damit Screenreader und
+    // Tastaturnutzer nicht wieder oben in der Navigation landen.
+    inject(Router)
+      .events.pipe(
+        filter((event: Event): event is NavigationEnd => event instanceof NavigationEnd),
+        takeUntilDestroyed(inject(DestroyRef)),
+      )
+      .subscribe((event: NavigationEnd) => {
+        if (firstNavigation) {
+          firstNavigation = false;
+          return;
+        }
+        if (event.urlAfterRedirects.includes('#')) return;
+        document.getElementById('inhalt')?.focus({ preventScroll: true });
+      });
+  }
 }

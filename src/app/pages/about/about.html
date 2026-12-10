@@ -1,87 +1,107 @@
-<header>
-  <p class="font-mono text-sm text-emerald-400">// über mich</p>
-  <h1 class="mt-1 text-4xl font-extrabold tracking-tight text-white">Über mich</h1>
+<header class="grid items-center gap-8 md:grid-cols-[auto_1fr]">
+  <img
+    src="mirco-steinau.webp"
+    width="160"
+    height="160"
+    alt="Porträtfoto von Mirco Steinau"
+    class="size-32 rounded-full object-cover shadow-md sm:size-40"
+  />
+  <div>
+    <h1 class="text-4xl font-extrabold tracking-tight text-ink">Über mich</h1>
+    <p class="mt-2 text-xl text-muted">{{ profile.role }} aus {{ profile.location }}</p>
+  </div>
 </header>
 
-<div class="mt-8 max-w-3xl space-y-5 text-lg leading-relaxed text-slate-300">
+<div class="mt-10 max-w-3xl space-y-5 text-lg text-muted">
   @for (paragraph of profile.about; track $index) {
-    <p>
-      <span [class.placeholder]="paragraph | isPlaceholder">{{ paragraph }}</span>
-    </p>
+    <p [class.placeholder]="paragraph | isPlaceholder" [innerHTML]="paragraph | abbr"></p>
   }
 </div>
 
-<section class="mt-16" aria-labelledby="career-title">
-  <h2 id="career-title" class="text-2xl font-bold text-white">Werdegang</h2>
-  <ol class="mt-6 space-y-8 border-l border-white/10 pl-6">
-    @for (entry of profile.career; track $index) {
-      <li class="relative">
-        <span
-          class="absolute top-1.5 -left-[1.95rem] size-3 rounded-full bg-emerald-400 ring-4 ring-slate-950"
-          aria-hidden="true"
-        ></span>
-        <p class="font-mono text-sm text-slate-500">
-          <span [class.placeholder]="entry.period | isPlaceholder">{{ entry.period }}</span>
-        </p>
-        <h3 class="mt-1 text-lg font-semibold text-white">
-          <span [class.placeholder]="entry.title | isPlaceholder">{{ entry.title }}</span>
-        </h3>
-        <p class="text-sm text-emerald-300">
-          <span [class.placeholder]="entry.place | isPlaceholder">{{ entry.place }}</span>
-        </p>
-        <p class="mt-2 max-w-2xl text-slate-400">
-          <span [class.placeholder]="entry.description | isPlaceholder">{{
-            entry.description
-          }}</span>
-        </p>
+<section id="werdegang" class="mt-16 scroll-mt-8" aria-labelledby="career-title">
+  <h2 id="career-title" class="text-3xl font-bold text-ink">Beruflicher Werdegang</h2>
+  <ol class="mt-8 space-y-10 border-l-4 border-chip pl-6 sm:pl-8">
+    @for (entry of profile.career; track entry.period) {
+      <li>
+        <p class="font-semibold text-accent">{{ entry.period }}</p>
+        <h3 class="mt-1 text-2xl font-bold text-ink">{{ entry.title }}</h3>
+        <p class="text-lg text-muted" [innerHTML]="entry.place | abbr"></p>
+        <ul class="mt-3 max-w-3xl list-disc space-y-1 pl-5 text-muted">
+          @for (item of entry.highlights; track item) {
+            <li [innerHTML]="item | abbr"></li>
+          }
+        </ul>
+        <div class="mt-4">
+          <ms-tech-list [items]="entry.tech" [label]="'Technologien bei ' + entry.place" />
+        </div>
+      </li>
+    }
+  </ol>
+</section>
+
+<section class="mt-16" aria-labelledby="education-title">
+  <h2 id="education-title" class="text-3xl font-bold text-ink">Ausbildung</h2>
+  <ol class="mt-8 grid gap-4 sm:grid-cols-2">
+    @for (entry of profile.education; track entry.title) {
+      <li class="rounded-2xl border border-line bg-surface p-5">
+        <p class="font-semibold text-accent">{{ entry.period }}</p>
+        <h3 class="mt-1 text-lg font-bold text-ink">{{ entry.title }}</h3>
+        <p class="text-muted" [innerHTML]="entry.place | abbr"></p>
+        @if (entry.note) {
+          <p class="mt-1 text-muted">{{ entry.note }}</p>
+        }
       </li>
     }
   </ol>
 </section>
 
 <section class="mt-16" aria-labelledby="skills-title">
-  <h2 id="skills-title" class="text-2xl font-bold text-white">Skills</h2>
-  <dl class="mt-6 grid gap-6 sm:grid-cols-2">
+  <h2 id="skills-title" class="text-3xl font-bold text-ink">Kenntnisse</h2>
+  <div class="mt-8 grid gap-8 sm:grid-cols-2">
     @for (group of profile.skills; track group.name) {
       <div>
-        <dt class="font-semibold text-white">{{ group.name }}</dt>
-        <dd class="mt-2 flex flex-wrap gap-2">
-          @for (item of group.items; track item) {
-            <span class="rounded-full bg-slate-800 px-3 py-1 font-mono text-xs text-slate-300">{{
-              item
-            }}</span>
-          }
-        </dd>
+        <h3 class="text-lg font-bold text-ink">{{ group.name }}</h3>
+        <div class="mt-3">
+          <ms-tech-list [items]="group.items" [label]="group.name" />
+        </div>
       </div>
     }
-  </dl>
+    <div>
+      <h3 class="text-lg font-bold text-ink">Sprachen</h3>
+      <ul class="mt-3 space-y-1 text-muted">
+        @for (language of profile.languages; track language) {
+          <li>{{ language }}</li>
+        }
+      </ul>
+    </div>
+  </div>
 </section>
 
 <section
   id="kontakt"
-  class="mt-16 scroll-mt-24 rounded-2xl border border-white/10 bg-white/[0.03] p-8"
+  class="mt-16 scroll-mt-8 rounded-3xl bg-tint p-8"
   aria-labelledby="contact-title"
 >
-  <h2 id="contact-title" class="text-2xl font-bold text-white">Kontakt</h2>
-  <ul class="mt-4 space-y-2">
+  <h2 id="contact-title" class="text-3xl font-bold text-ink">Kontakt</h2>
+  <ul class="mt-4 space-y-1">
     <li>
       @if (profile.email | isPlaceholder) {
         <span class="placeholder">{{ profile.email }}</span>
       } @else {
-        <a [href]="'mailto:' + profile.email" class="text-emerald-300 hover:text-emerald-200">{{
-          profile.email
-        }}</a>
+        <a
+          [href]="'mailto:' + profile.email"
+          class="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
+          >E-Mail an {{ profile.email }} schreiben</a
+        >
       }
     </li>
-    @for (link of profile.links; track link.label) {
+    @for (link of profile.links; track link.url) {
       <li>
-        @if (link.label | isPlaceholder) {
-          <span class="placeholder">{{ link.label }}</span>
-        } @else {
-          <a [href]="link.url" class="text-emerald-300 hover:text-emerald-200"
-            >{{ link.label }} ↗</a
-          >
-        }
+        <a
+          [href]="link.url"
+          class="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
+          >{{ link.label }}</a
+        >
       </li>
     }
   </ul>
