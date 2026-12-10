@@ -24,7 +24,8 @@ Ein Review ändert nichts am Ziel des Issues; es prüft, ob es erreicht ist.
 - [ ] Nichts Unverlangtes dabei (keine Nebenbaustellen ohne Notiz im Issue).
 - [ ] PR-Text beginnt mit `Closes #N`; Branch `feature/N-…` mit derselben Nummer; Ziel `develop`.
 - [ ] Erledigte Punkte im Issue abgehakt.
-- [ ] Branch sitzt auf dem aktuellen `origin/develop` (gerebased), keine Merge-Commits im PR:
+- [ ] Branch sitzt auf dem aktuellen `origin/develop` (gerebased), keine Merge-Commits im Branch
+      (Mirco übernimmt den PR selbst per „Create a merge commit“):
       `git log --merges origin/develop..HEAD` ist leer.
 
 **Tests und Build**

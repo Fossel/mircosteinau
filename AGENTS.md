@@ -65,15 +65,15 @@ Inhalte gehören in `src/content/`, nicht in Templates. Templates lesen nur dara
    „Ticket“) und einen eigenen Branch `feature/<issue-nr>-<thema>` von `develop`; der Pull
    Request geht nach `develop` und enthält `Closes #<issue-nr>`; das Issue wird geschlossen, sobald der
    PR nach `develop` gemergt ist (Workflow `close-issues.yml`). `develop` nach `main` mergt Mirco selbst; für diesen Release-PR entfällt
-   in der CI die Prüfung von Branch-Name und `Closes #N`.
-3. **Nur rebasen, keine Merge-Commits.** Ist `develop` weiter, wird der Feature-Branch auf
-   `origin/develop` gerebased (`git rebase origin/develop`, danach
-   `git push --force-with-lease`), nie `develop` hineingemergt. Feature-PRs nach `develop` werden nur per
-   „Rebase and merge“ übernommen, nie per Merge-Commit oder Squash. **Einzige Ausnahme:** der
-   Release-PR `develop` → `main` wird per „Create a merge commit“ übernommen. „Rebase and merge“
-   würde dort jeden Commit mit neuer ID kopieren; dann laufen `main` und `develop` auseinander und
-   der nächste Release-PR hat Konflikte. Squash nie. Force-Push nur auf den
-   eigenen Feature-Branch, nie auf `develop` oder `main`.
+   in der CI die Prüfung von Branch-Name, `Closes #N` und Merge-Commits.
+3. **Lokal rebasen, PRs per Merge-Commit übernehmen.** Ist `develop` weiter, wird der
+   Feature-Branch auf `origin/develop` gerebased (`git rebase origin/develop`, danach
+   `git push --force-with-lease`), nie `develop` hineingemergt. Der Feature-Branch selbst enthält
+   also keine Merge-Commits (CI prüft das). Jeder Pull Request – nach `develop` und der Release-PR
+   `develop` → `main` – wird per „Create a merge commit“ übernommen. Nie „Squash and merge“, und
+   für den Release-PR nie „Rebase and merge“ (das kopiert jeden Commit mit neuer ID; dann laufen
+   `main` und `develop` auseinander). Force-Push nur auf den eigenen Feature-Branch, nie auf
+   `develop` oder `main`.
 4. **Nie alleine mergen.** Ein Pull Request wird nur mit Mircos ausdrücklichem OK gemergt.
 5. **Test und grüner Build.** Jede Komponente, jeder Pipe und jeder Service hat eine eigene
    `*.spec.ts` daneben (Vitest; Mocks mit `vi.fn`, `vi.spyOn`, `vi.stubGlobal`). Neue oder
@@ -143,8 +143,8 @@ npm run placeholders      # offene Platzhalter auflisten
 6. Pushen, Pull Request nach develop öffnen (Titel wie das Issue, im Text "Closes #N").
 7. Den PR selbst reviewen (Skill pr-review): Issue vollständig? Regeln eingehalten? AAA? Tests?
    Befunde beheben, Ergebnis als Kommentar in den PR.
-8. Mirco prüft und übernimmt per "Rebase and merge". develop → main (live) macht Mirco selbst,
-   per "Create a merge commit" (Regel 3).
+8. Mirco prüft und übernimmt per "Create a merge commit". develop → main (live) macht Mirco
+   selbst, ebenfalls per "Create a merge commit" (Regel 3).
 9. Nach dem Merge schließt der Workflow close-issues.yml das Issue. Ist es noch offen:
    gh issue close N --reason completed --comment "Erledigt mit #PR".
 ```

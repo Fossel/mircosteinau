@@ -55,7 +55,8 @@ z. B. `feature/7-kontakt-e-mail-eintragen`.
 
 ## 4. Rebasen und prüfen
 
-Es wird nur gerebased, nie gemergt (keine Merge-Commits):
+Auf dem Feature-Branch wird nur gerebased, nie `develop` hineingemergt (keine Merge-Commits im
+Branch; Mirco übernimmt den PR später selbst per „Create a merge commit“):
 
 ```bash
 git fetch origin
@@ -112,6 +113,6 @@ Nie ein Issue schließen, dessen PR noch offen ist oder ohne Merge geschlossen w
 
 - Direkt auf `develop` oder `main` pushen oder dort force-pushen.
 - `develop` in den Feature-Branch mergen (immer rebasen).
-- Einen PR selbst mergen. Mirco übernimmt per „Rebase and merge“; `develop` → `main` (live)
-  macht Mirco selbst, per „Create a merge commit“ (AGENTS.md, Regel 3).
+- Einen PR selbst mergen. Mirco übernimmt per „Create a merge commit“; `develop` → `main` (live)
+  macht Mirco selbst, ebenfalls per „Create a merge commit“ (AGENTS.md, Regel 3).
 - Tests abschalten, überspringen (`it.skip`, `xit`) oder Prüfungen lockern, um grün zu werden.
