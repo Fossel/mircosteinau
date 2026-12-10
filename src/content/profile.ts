@@ -15,7 +15,8 @@ export const profile: Profile = {
   about: [
     'Ich bin Mirco und entwickle seit 2015 Frontends für das Web. Seit 2018 arbeite ich als Software Engineer Frontend bei der hmmh multimedia AG in Bremen. Dort setze ich Portale und Webshops für Kunden um und bin im Team Ansprechpartner für die Frontend-Umsetzung komplexer Projekte.',
     'Besonders wichtig sind mir Geschwindigkeit, Suchmaschinenoptimierung und Barrierefreiheit. Eine Seite soll für alle Menschen gut funktionieren: am Handy, mit Tastatur oder mit Screenreader.',
-    'Privat baue ich eigene Projekte, zum Beispiel den Turnierplaner turnieronline.de. Dort probiere ich neue Technik aus und arbeite viel mit KI-Assistenten wie Claude Code.',
+    'Privat baue ich eigene Projekte, zum Beispiel den Turnierplaner turnieronline.de. Die Idee kam mir bei einem Nikolausturnier: Die vorhandenen Turnierplaner haben mich nicht überzeugt, also habe ich selbst einen gebaut. An meinen Projekten probiere ich neue Technik aus und arbeite viel mit KI-Assistenten wie Claude Code.',
+    'Abseits vom Bildschirm bin ich ehrenamtlich Jugendtrainer beim FC Hude, zurzeit in der G-Jugend. Und zu Hause kümmere ich mich gern um meine Aquarien.',
   ],
   email: 'hallo@mircosteinau.de',
   legalEmail: 'kontakt@mircosteinau.de',
