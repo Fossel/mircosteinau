@@ -64,7 +64,8 @@ Inhalte gehören in `src/content/`, nicht in Templates. Templates lesen nur dara
    Niemand pusht direkt auf `main` oder `develop`. Jede Aufgabe bekommt ein GitHub Issue (das
    „Ticket“) und einen eigenen Branch `feature/<issue-nr>-<thema>` von `develop`; der Pull
    Request geht nach `develop` und enthält `Closes #<issue-nr>`; das Issue wird geschlossen, sobald der
-   PR nach `develop` gemergt ist (Workflow `close-issues.yml`). `develop` nach `main` mergt Mirco selbst.
+   PR nach `develop` gemergt ist (Workflow `close-issues.yml`). `develop` nach `main` mergt Mirco selbst; für diesen Release-PR entfällt
+   in der CI die Prüfung von Branch-Name und `Closes #N`.
 3. **Nur rebasen, keine Merge-Commits.** Ist `develop` weiter, wird der Feature-Branch auf
    `origin/develop` gerebased (`git rebase origin/develop`, danach
    `git push --force-with-lease`), nie `develop` hineingemergt. PRs werden nur per
