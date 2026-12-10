@@ -22,8 +22,9 @@ describe('NotFound', () => {
     expect(el.querySelector('h1')?.textContent).toContain('404');
   });
 
-  it('setzt keine eigenen Meta-Daten', () => {
-    expect(setMeta).not.toHaveBeenCalled();
+  it('bittet Suchmaschinen, die Seite nicht aufzunehmen', () => {
+    expect(setMeta).toHaveBeenCalledOnce();
+    expect(setMeta).toHaveBeenCalledWith(expect.objectContaining({ noindex: true }));
   });
 
   it('bietet einen Weg zurück zur Startseite', () => {

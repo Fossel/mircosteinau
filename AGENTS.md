@@ -155,5 +155,8 @@ Details: `.agents/skills/ticket-umsetzen/SKILL.md` und `.agents/skills/pr-review
   Hash in `docker/nginx.conf` bei `script-src` eintragen, alte Hashes entfernen.
 - **Neue Route:** in `app.routes.ts` eintragen. Routen mit Parameter brauchen in
   `app.routes.server.ts` ein `getPrerenderParams`, sonst entsteht keine HTML-Datei.
+- **Favicon und Vorschaubild:** Quelle ist `public/favicon.svg`. Nach einer Änderung daran (oder
+  an Name/Rolle) `node scripts/generate-icons.mjs` ausführen; das erzeugt `favicon.ico`, die
+  PNG-Icons und `og-image.png` neu. SEO-Tags und strukturierte Daten setzt `SeoService`.
 - **Hell/Dunkel ohne Flackern:** Das kleine Skript in `src/index.html` setzt die Klasse `dark`
   vor dem ersten Zeichnen. Wer es ändert, muss den neuen CSP-Hash eintragen.
