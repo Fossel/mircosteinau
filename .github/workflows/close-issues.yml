@@ -1,7 +1,7 @@
 name: Issues schließen
 
 # Wird ein Pull Request nach develop gemergt, schließt dieser Workflow die Issues aus
-# „Closes #N“ im PR-Text. (GitHub selbst schließt sie erst, wenn die Änderung auf main ist.)
+# Zeilen „Closes #N“ im PR-Text. (GitHub selbst schließt sie erst, wenn die Änderung auf main ist.)
 on:
   pull_request:
     types: [closed]
@@ -23,12 +23,32 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_BODY: ${{ github.event.pull_request.body }}
         run: |
-          numbers=$(printf '%s' "$PR_BODY" | grep -Eio '(closes|fixes|resolves) #[0-9]+' | grep -Eo '[0-9]+' | sort -u)
+          # Nur Zeilen, die mit „Closes #N“ (oder Fixes/Resolves) beginnen. Erwähnungen mitten im
+          # Text (z. B. Beispiele in Testnotizen) zählen nicht.
+          numbers=$(grep -Eio '^[[:space:]]*(closes|fixes|resolves)[[:space:]]+#[0-9]+' <<< "$PR_BODY" \
+            | grep -Eo '[0-9]+' | sort -un || true)
           if [ -z "$numbers" ]; then
-            echo "Kein 'Closes #N' im PR-Text, nichts zu schließen."
+            echo "Keine Zeile 'Closes #N' im PR-Text, nichts zu schließen."
             exit 0
           fi
+          failed=0
           for n in $numbers; do
-            gh issue close "$n" --repo "$REPO" --reason completed \
-              --comment "Erledigt mit #$PR_NUMBER (gemergt nach develop). Live, sobald develop nach main kommt."
+            # Ein Fehler bei einem Issue hält die übrigen nicht auf; rot wird der Lauf erst am Ende.
+            if ! state=$(gh issue view "$n" --repo "$REPO" --json state --jq .state 2>&1); then
+              echo "::warning::Issue #$n nicht gefunden: $state"
+              failed=1
+              continue
+            fi
+            if [ "$state" = "CLOSED" ]; then
+              echo "Issue #$n ist schon geschlossen."
+              continue
+            fi
+            if gh issue close "$n" --repo "$REPO" --reason completed \
+              --comment "Erledigt mit #$PR_NUMBER (gemergt nach develop). Live, sobald develop nach main kommt."; then
+              echo "Issue #$n geschlossen."
+            else
+              echo "::warning::Issue #$n ließ sich nicht schließen."
+              failed=1
+            fi
           done
+          exit "$failed"
