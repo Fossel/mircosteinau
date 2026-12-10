@@ -32,8 +32,11 @@ jobs:
             echo "$merges"
             exit 1
           fi
+      # Release-PR develop → main: kein Ticket-Branch, kein „Closes #N“ (die Issues sind schon zu).
       - name: Branch und Issue-Bezug
-        if: github.event_name == 'pull_request'
+        if: >-
+          github.event_name == 'pull_request' &&
+          !(github.head_ref == 'develop' && github.base_ref == 'main')
         env:
           HEAD_REF: ${{ github.head_ref }}
           PR_BODY: ${{ github.event.pull_request.body }}
