@@ -39,9 +39,10 @@ describe('ProjectDetail', () => {
     });
   });
 
-  it('zeigt bei unbekanntem Projekt die 404-Seite und setzt keine Meta-Daten', () => {
+  it('zeigt bei unbekanntem Projekt die 404-Seite ohne Aufnahme in Suchmaschinen', () => {
     const el: HTMLElement = render('gibt-es-nicht');
     expect(el.textContent).toContain('404');
-    expect(setMeta).not.toHaveBeenCalled();
+    expect(setMeta).toHaveBeenCalledOnce();
+    expect(setMeta).toHaveBeenCalledWith(expect.objectContaining({ noindex: true }));
   });
 });
