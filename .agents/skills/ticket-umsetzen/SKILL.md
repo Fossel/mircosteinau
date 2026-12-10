@@ -79,6 +79,8 @@ Dunkel ansehen (Screenshot), Tastaturbedienung und Fokus prüfen.
 2. PR **nach `develop`** öffnen (Vorlage `.github/pull_request_template.md`). Titel wie das
    Issue. Beschreibung:
    - erste Zeile `Closes #N`. Darüber wird das Issue nach dem Merge geschlossen (Schritt 7).
+     Gezählt werden nur Zeilen, die mit `Closes #N` beginnen; Beispiele wie „fixes #12“ mitten im
+     Text schließen nichts.
    - Was geändert wurde, in kurzen Punkten
    - Wie geprüft wurde (verify, a11y, ggf. Screenshots)
    - Offene Punkte / Fragen an Mirco
@@ -92,7 +94,9 @@ demselben Branch beheben, erneut prüfen, Ergebnis als Kommentar in den PR schre
 ## 7. Nach dem Merge: Issue schließen
 
 Sobald Mirco den PR nach `develop` gemergt hat, schließt der Workflow
-`.github/workflows/close-issues.yml` jedes Issue aus `Closes #N` mit einem Kommentar.
+`.github/workflows/close-issues.yml` jedes Issue aus einer Zeile `Closes #N` mit einem Kommentar.
+Schon geschlossene Issues überspringt er; lässt sich eines nicht schließen, schließt er die
+übrigen trotzdem und wird erst am Ende rot.
 
 Ist das Issue danach noch offen (z. B. fehlte `Closes #N` oder der Workflow ist rot), von Hand
 schließen:
