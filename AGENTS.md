@@ -113,6 +113,9 @@ Beispiel: `import { profile } from '@content/content';`. Neuer Ordner mit eigene
 in `tsconfig.json` unter `paths` eintragen.
 
 11. **Private Daten:** Telefonnummer, Geburtsdatum und Familienstand gehören nicht auf die Seite.
+12. **Komponenten immer als `.ts` + `.html`.** Kein HTML im TypeScript: kein `template:`, sondern
+    `templateUrl: './name.html'` mit der Datei daneben (`name.ts`, `name.html`, `name.spec.ts`).
+    `npm run check:repo` prüft das.
 
 ## Befehle
 

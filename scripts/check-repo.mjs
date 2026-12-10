@@ -1,6 +1,7 @@
 // Prüft Regeln, die kein Linter abdeckt:
 // 1. Jede Datei mit Logik in src/app hat eine eigene *.spec.ts daneben.
-// 2. Jeder Skill in .agents/skills hat eine gültige SKILL.md und einen Symlink in .claude/skills.
+// 2. Jede Komponente hat ihr HTML in einer eigenen .html-Datei daneben, nie inline in der .ts.
+// 3. Jeder Skill in .agents/skills hat eine gültige SKILL.md und einen Symlink in .claude/skills.
 import { existsSync, lstatSync, readdirSync, readFileSync, readlinkSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -23,7 +24,19 @@ for (const file of walk('src/app')) {
   if (!existsSync(spec)) problems.push(`Test fehlt: ${spec} (für ${file})`);
 }
 
-// 2. Skills
+// 2. Komponenten: .ts und .html getrennt
+for (const file of walk('src/app')) {
+  if (!file.endsWith('.ts') || file.endsWith('.spec.ts')) continue;
+  const source = readFileSync(file, 'utf8');
+  if (!source.includes('@Component(')) continue;
+  const html = file.replace(/\.ts$/, '.html');
+  const name = html.split('/').pop();
+  if (/\btemplate\s*:/.test(source)) problems.push(`HTML gehört nicht in die .ts: ${file} – auslagern nach ${html}`);
+  if (!source.includes(`templateUrl: './${name}'`)) problems.push(`templateUrl: './${name}' fehlt in ${file}`);
+  if (!existsSync(html)) problems.push(`Template fehlt: ${html} (für ${file})`);
+}
+
+// 3. Skills
 const skillsDir = '.agents/skills';
 for (const name of readdirSync(skillsDir)) {
   const skillFile = join(skillsDir, name, 'SKILL.md');
@@ -48,4 +61,4 @@ if (problems.length) {
   console.error(problems.map((p) => `✗ ${p}`).join('\n'));
   process.exit(1);
 }
-console.log('Repo-Check: Specs und Skills in Ordnung.');
+console.log('Repo-Check: Specs, Komponenten und Skills in Ordnung.');
