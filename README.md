@@ -27,7 +27,8 @@ Am einfachsten mit Claude Code im Repo, zum Beispiel:
 > Ich habe einen neuen Job, aktualisiere meinen Werdegang.
 > Welche Platzhalter sind noch offen?
 
-Die passenden Skills liegen in `.claude/skills/`, die Regeln in `CLAUDE.md`.
+Die Skills liegen tool-neutral in `.agents/skills/` (für Claude Code verlinkt unter
+`.claude/skills/`), die Regeln und der Ablauf mit Tickets in `AGENTS.md`.
 Offene Platzhalter zeigt `npm run placeholders`.
 
 ## Qualität
@@ -38,6 +39,7 @@ npm run verify    # Prettier, ESLint, Vitest, Build, Sitemap, CSP-Check
 
 ## Deployment
 
-Jeder Push auf `main` geht über GitHub Actions automatisch live. Änderungen laufen über
-`feature/…`-Branches und Pull Requests. Einrichtung von Server, DNS und Secrets:
+Jeder Push auf `main` geht über GitHub Actions automatisch live. Änderungen laufen über ein
+Ticket in `tickets/`, einen `feature/NN-…`-Branch und einen Pull Request nach `develop`;
+`develop` nach `main` mergt Mirco. Einrichtung von Server, DNS und Secrets:
 [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).

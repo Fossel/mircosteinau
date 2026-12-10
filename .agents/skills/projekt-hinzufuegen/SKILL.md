@@ -48,5 +48,6 @@ ergänzen). Optional mit
 
 ## 4. Abschließen
 
-Branch `feature/projekt-<slug>`, Commit z. B. „Projekt <Titel> hinzugefügt“, Pull Request nach
-`main`. Nicht selbst mergen: nach Mircos Merge geht die Seite automatisch live.
+Ablauf aus dem Skill `ticket-umsetzen`: Ticket `tickets/NN-projekt-<slug>.md`, Branch
+`feature/NN-projekt-<slug>` von `develop`, Commit z. B. „Projekt <Titel> hinzugefügt“, Pull
+Request nach `develop`, danach Skill `pr-review`. Nicht selbst mergen.

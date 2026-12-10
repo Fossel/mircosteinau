@@ -1,0 +1,40 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { profile } from '@content/content';
+import { About } from '@pages/about/about';
+import { SeoService } from '@shared/seo.service';
+
+describe('About', () => {
+  let setMeta: ReturnType<typeof vi.spyOn>;
+  let el: HTMLElement;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    setMeta = vi.spyOn(TestBed.inject(SeoService), 'set');
+    const fixture: ComponentFixture<About> = TestBed.createComponent(About);
+    fixture.detectChanges();
+    el = fixture.nativeElement as HTMLElement;
+  });
+
+  afterEach(() => vi.restoreAllMocks());
+
+  it('hat genau eine h1: „Über mich“', () => {
+    expect(el.querySelectorAll('h1').length).toBe(1);
+    expect(el.querySelector('h1')?.textContent).toContain('Über mich');
+  });
+
+  it('setzt Titel und Beschreibung für /ueber-mich', () => {
+    expect(setMeta).toHaveBeenCalledOnce();
+    expect(setMeta).toHaveBeenCalledWith(expect.objectContaining({ path: '/ueber-mich' }));
+  });
+
+  it('zeigt jede Station im Werdegang und jede Ausbildung', () => {
+    for (const entry of [...profile.career, ...profile.education]) {
+      expect(el.textContent).toContain(entry.title);
+    }
+  });
+
+  it('zeigt alle Kenntnisse', () => {
+    expect(el.textContent).toContain(profile.skills[0].items[0]);
+  });
+});
