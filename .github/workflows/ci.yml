@@ -4,6 +4,7 @@ name: CI
 # (inkl. CSP-Check) und Barrierefreiheit mit axe-core.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited]
   push:
     branches-ignore:
       - main
@@ -29,6 +30,20 @@ jobs:
           if [ -n "$merges" ]; then
             echo "::error::Merge-Commits im PR. Bitte mit 'git rebase origin/$BASE_REF' rebasen:"
             echo "$merges"
+            exit 1
+          fi
+      - name: Branch und Issue-Bezug
+        if: github.event_name == 'pull_request'
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if ! echo "$HEAD_REF" | grep -Eq '^feature/[0-9]+-[a-z0-9-]+$'; then
+            echo "::error::Branch muss feature/<issue-nr>-titel heißen, ist aber '$HEAD_REF'."
+            exit 1
+          fi
+          if ! printf '%s' "$PR_BODY" | grep -Eiq '(closes|fixes|resolves) #[0-9]+'; then
+            echo "::error::Im PR-Text fehlt 'Closes #<issue-nr>'."
             exit 1
           fi
       - uses: actions/setup-node@v6

@@ -1,7 +1,6 @@
 // Prüft Regeln, die kein Linter abdeckt:
 // 1. Jede Datei mit Logik in src/app hat eine eigene *.spec.ts daneben.
 // 2. Jeder Skill in .agents/skills hat eine gültige SKILL.md und einen Symlink in .claude/skills.
-// 3. Tickets in tickets/ heißen NN-kurzer-titel.md und haben eine eindeutige Nummer.
 import { existsSync, lstatSync, readdirSync, readFileSync, readlinkSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -45,21 +44,8 @@ for (const name of readdirSync('.claude/skills')) {
   if (!existsSync(join(skillsDir, name))) problems.push(`.claude/skills/${name} zeigt auf keinen Skill in ${skillsDir}`);
 }
 
-// 3. Tickets
-const numbers = new Map();
-for (const name of readdirSync('tickets')) {
-  if (name === 'README.md' || name === '_vorlage.md') continue;
-  const match = /^(\d{2,})-[a-z0-9]+(?:-[a-z0-9]+)*\.md$/.exec(name);
-  if (!match) {
-    problems.push(`Ticket ${name}: Name muss NN-kurzer-titel.md sein (Kleinbuchstaben, Bindestriche)`);
-    continue;
-  }
-  if (numbers.has(match[1])) problems.push(`Ticket-Nummer ${match[1]} doppelt: ${numbers.get(match[1])}, ${name}`);
-  numbers.set(match[1], name);
-}
-
 if (problems.length) {
   console.error(problems.map((p) => `✗ ${p}`).join('\n'));
   process.exit(1);
 }
-console.log('Repo-Check: Specs, Skills und Tickets in Ordnung.');
+console.log('Repo-Check: Specs und Skills in Ordnung.');

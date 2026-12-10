@@ -14,7 +14,7 @@ Nutze sie, wenn eine Aufgabe dazu passt:
 
 | Aufgabe                                                | Skill                  |
 | ------------------------------------------------------ | ---------------------- |
-| Jede neue Aufgabe von Mirco: Ticket, Branch, Umsetzung | `ticket-umsetzen`      |
+| Jede neue Aufgabe von Mirco: Issue, Branch, Umsetzung  | `ticket-umsetzen`      |
 | Pull Request prüfen (eigener oder fremder)             | `pr-review`            |
 | Neues Projekt auf die Seite bringen                    | `projekt-hinzufuegen`  |
 | Profil, Skills, Werdegang, Kontakt, Platzhalter füllen | `profil-aktualisieren` |
@@ -49,7 +49,7 @@ docker/                       Container-Nginx + Vorlage für den Host-Nginx
 .github/workflows/            CI (jeder PR) und Deploy (Push auf main)
 docs/DEPLOYMENT.md            Server-, DNS- und GitHub-Einrichtung
 scripts/                      Build-Helfer, Repo-Check, a11y-Check
-tickets/                      Ein Ticket pro Aufgabe (NN-titel.md)
+.github/ISSUE_TEMPLATE/       Vorlage für Aufgaben (GitHub Issues)
 .agents/skills/               Skills für alle KI-Tools (.claude/skills verlinkt darauf)
 ```
 
@@ -60,9 +60,10 @@ Inhalte gehören in `src/content/`, nicht in Templates. Templates lesen nur dara
 1. **TypeScript immer mit Typen.** Variablen, Parameter, Rückgabewerte und Properties bekommen
    explizite Typen. Kein `any` (ESLint verbietet es).
 2. **`main` ist live, `develop` sammelt.** Jeder Push auf `main` wird automatisch deployed.
-   Niemand pusht direkt auf `main` oder `develop`. Jede Aufgabe bekommt ein Ticket in `tickets/`
-   und einen eigenen Branch `feature/NN-<thema>` von `develop`; der Pull Request geht nach
-   `develop`. `develop` nach `main` mergt Mirco selbst.
+   Niemand pusht direkt auf `main` oder `develop`. Jede Aufgabe bekommt ein GitHub Issue (das
+   „Ticket“) und einen eigenen Branch `feature/<issue-nr>-<thema>` von `develop`; der Pull
+   Request geht nach `develop` und enthält `Closes #<issue-nr>`; das Issue schließt sich, wenn die
+   Änderung live auf `main` ist. `develop` nach `main` mergt Mirco selbst.
 3. **Nur rebasen, keine Merge-Commits.** Ist `develop` weiter, wird der Feature-Branch auf
    `origin/develop` gerebased (`git rebase origin/develop`, danach
    `git push --force-with-lease`), nie `develop` hineingemergt. PRs werden nur per
@@ -116,7 +117,7 @@ npm run hooks:install     # Git-Hooks aktivieren (pre-commit: Format+Lint, pre-p
 npm start                 # Dev-Server auf http://localhost:4200
 npm test                  # Unit-Tests
 npm run verify            # alles, was CI prüft
-npm run check:repo        # jede Logik-Datei hat eine Spec, Skills verlinkt, Tickets benannt
+npm run check:repo        # jede Logik-Datei hat eine Spec, Skills verlinkt
 npm run a11y              # axe-core AAA-Prüfung aller Seiten (nach build; einmalig: npx playwright install chromium)
 npm run format            # Prettier anwenden
 npm run placeholders      # offene Platzhalter auflisten
@@ -126,13 +127,13 @@ npm run placeholders      # offene Platzhalter auflisten
 
 ```text
 1. Mirco schreibt eine Aufgabe.
-2. Ticket anlegen: tickets/NN-kurzer-titel.md (Vorlage tickets/_vorlage.md, NN = nächste Nummer).
-3. git fetch origin && git checkout -b feature/NN-kurzer-titel origin/develop
-4. Aufgaben aus dem Ticket umsetzen, Tests schreiben, Haken im Ticket setzen.
+2. GitHub Issue anlegen (Vorlage „Aufgabe“): Auftrag, Aufgaben als Checkliste. Nummer = N.
+3. git fetch origin && git checkout -b feature/N-kurzer-titel origin/develop
+4. Aufgaben aus dem Issue umsetzen, Tests schreiben, Haken im Issue setzen.
 5. Vor dem Push auf den neuesten Stand rebasen: git fetch origin && git rebase origin/develop
    npm run verify und npm run a11y grün (0 Verstöße).
-6. Pushen, Pull Request nach develop öffnen (Titel "NN – Titel", Ticket verlinkt).
-7. Den PR selbst reviewen (Skill pr-review): Ticket vollständig? Regeln eingehalten? AAA? Tests?
+6. Pushen, Pull Request nach develop öffnen (Titel wie das Issue, im Text "Closes #N").
+7. Den PR selbst reviewen (Skill pr-review): Issue vollständig? Regeln eingehalten? AAA? Tests?
    Befunde beheben, Ergebnis als Kommentar in den PR.
 8. Mirco prüft und übernimmt per "Rebase and merge". develop → main (live) macht Mirco selbst.
 ```
