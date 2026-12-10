@@ -2,7 +2,7 @@ import { DOCUMENT, inject, Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { profile } from '@content/content';
 
-export const SITE_URL: string = 'https://mircosteinau.de';
+export const SITE_URL: string = 'https://www.mircosteinau.de';
 
 export interface PageMeta {
   /** Seitentitel ohne Namenszusatz; leer = Startseite. */

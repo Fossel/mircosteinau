@@ -11,6 +11,10 @@ describe('SeoService', () => {
     service = TestBed.inject(SeoService);
   });
 
+  it('verwendet www.mircosteinau.de als Hauptadresse', () => {
+    expect(SITE_URL).toBe('https://www.mircosteinau.de');
+  });
+
   it('setzt Titel mit Namen, Beschreibung und Open-Graph-Tags', () => {
     service.set({ title: 'Projekte', description: 'Alle Projekte.', path: '/projekte' });
     const meta: Meta = TestBed.inject(Meta);
