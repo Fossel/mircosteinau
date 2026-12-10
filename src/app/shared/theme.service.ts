@@ -3,6 +3,10 @@ import { isPlatformBrowser } from '@angular/common';
 
 export type Theme = 'light' | 'dark';
 export const THEME_STORAGE_KEY: string = 'theme';
+/** Klasse für den weichen Farbübergang beim Umschalten (siehe styles.css). */
+export const THEME_FADE_CLASS: string = 'theme-fade';
+/** So lange bleibt die Übergangs-Klasse gesetzt (etwas länger als die Transition). */
+export const THEME_FADE_MS: number = 450;
 
 /**
  * Hell/Dunkel-Umschaltung. Ohne eigene Wahl folgt die Seite der Systemeinstellung (Mircos Wunsch);
@@ -14,6 +18,7 @@ export const THEME_STORAGE_KEY: string = 'theme';
 export class ThemeService {
   private readonly document: Document = inject(DOCUMENT);
   private readonly isBrowser: boolean = isPlatformBrowser(inject(PLATFORM_ID));
+  private fadeTimer: ReturnType<typeof setTimeout> | undefined;
 
   readonly theme: WritableSignal<Theme> = signal<Theme>(
     this.document.documentElement.classList.contains('dark') ? 'dark' : 'light',
@@ -25,7 +30,14 @@ export class ThemeService {
 
   set(theme: Theme): void {
     this.theme.set(theme);
-    this.document.documentElement.classList.toggle('dark', theme === 'dark');
+    const root: HTMLElement = this.document.documentElement;
+    if (this.isBrowser) {
+      // Farben kurz überblenden statt hart umzuspringen; danach wieder ohne Transition.
+      root.classList.add(THEME_FADE_CLASS);
+      clearTimeout(this.fadeTimer);
+      this.fadeTimer = setTimeout(() => root.classList.remove(THEME_FADE_CLASS), THEME_FADE_MS);
+    }
+    root.classList.toggle('dark', theme === 'dark');
     if (this.isBrowser) {
       try {
         localStorage.setItem(THEME_STORAGE_KEY, theme);
