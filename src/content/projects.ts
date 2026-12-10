@@ -1,4 +1,4 @@
-import { Project } from './types';
+import { Project } from '@content/types';
 
 /**
  * Projekte, neueste zuerst. Neues Projekt: Objekt oben einfügen (Skill „projekt-hinzufuegen“).

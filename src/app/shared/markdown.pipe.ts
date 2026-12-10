@@ -1,6 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { marked } from 'marked';
-import { markAbbreviations } from './abbr';
+import { markAbbreviations } from '@shared/abbr';
 
 /**
  * Wandelt Markdown aus den Inhaltsdateien in HTML um und schreibt Abkürzungen aus (<abbr>).

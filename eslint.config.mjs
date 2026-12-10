@@ -24,6 +24,20 @@ export default tseslint.config(
         { type: 'attribute', prefix: 'ms', style: 'camelCase' },
       ],
       '@typescript-eslint/no-explicit-any': 'error',
+      // Keine relativen Imports: immer über die Pfad-Aliase aus tsconfig.json (@app, @pages,
+      // @shared, @content).
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '^\\.{1,2}/',
+              message:
+                'Bitte Pfad-Alias statt relativem Import verwenden: @app/…, @pages/…, @shared/… oder @content/…',
+            },
+          ],
+        },
+      ],
       '@typescript-eslint/explicit-function-return-type': ['error', { allowExpressions: true }],
     },
   },

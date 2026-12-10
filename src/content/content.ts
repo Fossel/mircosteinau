@@ -1,7 +1,7 @@
-import { projects } from './projects';
-import { Project } from './types';
+import { projects } from '@content/projects';
+import { Project } from '@content/types';
 
-export { profile } from './profile';
+export { profile } from '@content/profile';
 
 export function allProjects(): Project[] {
   return projects;

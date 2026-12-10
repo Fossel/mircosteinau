@@ -1,6 +1,6 @@
 import { Component, computed, input, InputSignal, Signal } from '@angular/core';
-import { AbbrPipe } from './abbr';
-import { CHIP_CLASSES, Tone } from './tones';
+import { AbbrPipe } from '@shared/abbr';
+import { CHIP_CLASSES, Tone } from '@shared/tones';
 
 /** Liste von Technologien als „Chips“; Abkürzungen werden ausgeschrieben (<abbr>). */
 @Component({
