@@ -42,7 +42,11 @@ export function structuredData(): JsonLd {
     url: SITE_URL,
     email: `mailto:${profile.email}`,
     image: `${SITE_URL}/mirco-steinau.webp`,
-    address: { '@type': 'PostalAddress', addressLocality: 'Hude', addressCountry: 'DE' },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: profile.location.split(' bei ')[0],
+      addressCountry: 'DE',
+    },
     knowsAbout: profile.skills.flatMap((group: SkillGroup) => group.items),
     sameAs: profile.links
       .map((link: ExternalLink) => link.url)
