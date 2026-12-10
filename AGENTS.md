@@ -63,8 +63,8 @@ Inhalte gehören in `src/content/`, nicht in Templates. Templates lesen nur dara
 2. **`main` ist live, `develop` sammelt.** Jeder Push auf `main` wird automatisch deployed.
    Niemand pusht direkt auf `main` oder `develop`. Jede Aufgabe bekommt ein GitHub Issue (das
    „Ticket“) und einen eigenen Branch `feature/<issue-nr>-<thema>` von `develop`; der Pull
-   Request geht nach `develop` und enthält `Closes #<issue-nr>`; das Issue schließt sich, wenn die
-   Änderung live auf `main` ist. `develop` nach `main` mergt Mirco selbst.
+   Request geht nach `develop` und enthält `Closes #<issue-nr>`; das Issue wird geschlossen, sobald der
+   PR nach `develop` gemergt ist (Workflow `close-issues.yml`). `develop` nach `main` mergt Mirco selbst.
 3. **Nur rebasen, keine Merge-Commits.** Ist `develop` weiter, wird der Feature-Branch auf
    `origin/develop` gerebased (`git rebase origin/develop`, danach
    `git push --force-with-lease`), nie `develop` hineingemergt. PRs werden nur per
@@ -137,6 +137,8 @@ npm run placeholders      # offene Platzhalter auflisten
 7. Den PR selbst reviewen (Skill pr-review): Issue vollständig? Regeln eingehalten? AAA? Tests?
    Befunde beheben, Ergebnis als Kommentar in den PR.
 8. Mirco prüft und übernimmt per "Rebase and merge". develop → main (live) macht Mirco selbst.
+9. Nach dem Merge schließt der Workflow close-issues.yml das Issue. Ist es noch offen:
+   gh issue close N --reason completed --comment "Erledigt mit #PR".
 ```
 
 Details: `.agents/skills/ticket-umsetzen/SKILL.md` und `.agents/skills/pr-review/SKILL.md`.
