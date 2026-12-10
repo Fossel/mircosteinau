@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { profile } from '@content/content';
 import { Profile } from '@content/types';
 import { IsPlaceholderPipe } from '@shared/placeholder.pipe';
+import { LinkHint } from '@shared/link-hint';
 import { SeoService } from '@shared/seo.service';
 
 /** Anschrift für das Impressum (§ 5 DDG). Pflichtangabe, bitte vor dem Livegang eintragen. */
@@ -9,7 +10,7 @@ const ADDRESS: string[] = ['Vielstedter Straße 72', '27798 Hude', 'Deutschland'
 
 @Component({
   selector: 'ms-imprint',
-  imports: [IsPlaceholderPipe],
+  imports: [IsPlaceholderPipe, LinkHint],
   template: `
     <article class="max-w-3xl">
       <h1 class="text-4xl font-extrabold tracking-tight text-ink">Impressum</h1>
@@ -28,9 +29,9 @@ const ADDRESS: string[] = ['Vielstedter Straße 72', '27798 Hude', 'Deutschland'
         <h2 class="mb-3 text-lg font-semibold text-ink">Kontakt</h2>
         <p>
           E-Mail:
-          <a class="text-accent underline" [href]="'mailto:' + profile.legalEmail">{{
-            profile.legalEmail
-          }}</a>
+          <a class="text-accent underline" [href]="'mailto:' + profile.legalEmail"
+            >{{ profile.legalEmail }}<ms-link-hint kind="mail"
+          /></a>
         </p>
       </section>
       <section class="mt-8 text-muted">

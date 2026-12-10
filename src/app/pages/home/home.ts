@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { featuredProjects, profile } from '@content/content';
 import { Profile, Project } from '@content/types';
 import { AbbrPipe } from '@shared/abbr';
+import { LinkHint } from '@shared/link-hint';
 import { IsPlaceholderPipe } from '@shared/placeholder.pipe';
 import { ProjectCard } from '@shared/project-card';
 import { SectionHeading } from '@shared/section-heading';
@@ -16,7 +17,15 @@ interface Fact {
 
 @Component({
   selector: 'ms-home',
-  imports: [RouterLink, ProjectCard, SectionHeading, IsPlaceholderPipe, TechList, AbbrPipe],
+  imports: [
+    RouterLink,
+    ProjectCard,
+    SectionHeading,
+    IsPlaceholderPipe,
+    TechList,
+    AbbrPipe,
+    LinkHint,
+  ],
   templateUrl: './home.html',
 })
 export class Home {

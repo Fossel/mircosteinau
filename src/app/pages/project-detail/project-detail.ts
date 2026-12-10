@@ -3,6 +3,7 @@ import { findProject } from '@content/content';
 import { Project } from '@content/types';
 import { AbbrPipe } from '@shared/abbr';
 import { Breadcrumb } from '@shared/breadcrumb';
+import { LinkHint } from '@shared/link-hint';
 import { MarkdownPipe } from '@shared/markdown.pipe';
 import { IsPlaceholderPipe } from '@shared/placeholder.pipe';
 import { SeoService } from '@shared/seo.service';
@@ -12,7 +13,16 @@ import { NotFound } from '@pages/not-found/not-found';
 
 @Component({
   selector: 'ms-project-detail',
-  imports: [MarkdownPipe, IsPlaceholderPipe, StatusBadge, NotFound, Breadcrumb, TechList, AbbrPipe],
+  imports: [
+    MarkdownPipe,
+    IsPlaceholderPipe,
+    StatusBadge,
+    NotFound,
+    Breadcrumb,
+    TechList,
+    AbbrPipe,
+    LinkHint,
+  ],
   template: `
     @if (project(); as p) {
       <article>
@@ -51,9 +61,11 @@ import { NotFound } from '@pages/not-found/not-found';
               <li>
                 <a
                   [href]="link.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   class="btn-primary inline-flex min-h-11 items-center rounded-full px-6 font-bold shadow-md hover:underline"
-                  >{{ link.label }}</a
-                >
+                  >{{ link.label }}<ms-link-hint kind="extern"
+                /></a>
               </li>
             }
           </ul>
