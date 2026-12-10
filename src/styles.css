@@ -40,41 +40,42 @@
 }
 
 /*
- * Hell ist der Standard. Warmes Weiß, kräftiges Violett als Akzent, pastellige Flächen.
- * Bunte Streifen, Kreise und Verläufe sind reine Dekoration; jeder Text steht auf einer Fläche,
- * gegen die er mindestens 7:1 erreicht.
+ * Hell: ruhig und dezent, an das dunkle Design angelehnt. Kühles Grauweiß, ein einziger
+ * Akzent (Violett), keine bunten Flächen. Jeder Text erreicht mindestens 7:1.
  */
 :root {
   color-scheme: light;
-  --page: #fffbf5; /* warmes Weiß */
+  --page: #f8fafc; /* slate-50 */
   --surface: #ffffff;
-  --tint: #ede9fe; /* violet-100 */
-  --ink: #1e1b4b; /* indigo-950, ≥ 13:1 auf allen hellen Flächen */
-  --muted: #374151; /* gray-700, ≥ 8.6:1 */
-  --accent: #5b21b6; /* violet-800, ≥ 7.5:1 auf allen hellen Flächen */
-  --on-accent: #ffffff; /* auf violet-800 9:1, auf fuchsia-800 8.2:1 */
+  --tint: #f1f5f9; /* slate-100 */
+  --ink: #0f172a; /* slate-900, ≥ 16:1 */
+  --muted: #334155; /* slate-700, ≥ 9.4:1 */
+  --accent: #5b21b6; /* violet-800, ≥ 8.4:1 */
+  --on-accent: #ffffff; /* auf violet-800 9:1, auf indigo-900 12:1 */
   --button-from: #5b21b6; /* violet-800 */
-  --button-to: #86198f; /* fuchsia-800 */
-  --line: #ede9fe;
+  --button-to: #312e81; /* indigo-900 */
+  --line: #e2e8f0; /* slate-200 */
   --strong-line: #5b21b6;
-  --chip: #ede9fe;
-  --on-chip: #5b21b6; /* 7.6:1 */
-  --violet-chip: #ede9fe;
-  --on-violet-chip: #5b21b6; /* 7.6:1 */
-  --sky-chip: #e0f2fe;
-  --on-sky-chip: #1e40af; /* blue-800, 7.6:1 */
-  --amber-chip: #fef3c7;
-  --on-amber-chip: #9f1239; /* rose-800, 7.2:1 */
-  --mint-chip: #ccfbf1;
-  --on-mint-chip: #134e4a; /* teal-900, 8.4:1 */
-  --rose-chip: #ffe4e6;
-  --on-rose-chip: #831843; /* pink-900 */
-  --hero: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 45%, #fce7f3 75%, #fef3c7 100%);
-  --deco-1: #a78bfa; /* violet-400 */
-  --deco-2: #f472b6; /* pink-400 */
-  --deco-3: #38bdf8; /* sky-400 */
-  --deco-4: #fbbf24; /* amber-400 */
-  --deco-5: #2dd4bf; /* teal-400 */
+  --chip: #f1f5f9;
+  --on-chip: #334155;
+  /* Im hellen Design sehen alle Chips gleich aus: dezent statt bunt. */
+  --violet-chip: #f1f5f9; /* slate-100 */
+  --on-violet-chip: #334155; /* slate-700, 9.4:1 */
+  --sky-chip: #f1f5f9;
+  --on-sky-chip: #334155;
+  --amber-chip: #f1f5f9;
+  --on-amber-chip: #334155;
+  --mint-chip: #f1f5f9;
+  --on-mint-chip: #334155;
+  --rose-chip: #f1f5f9;
+  --on-rose-chip: #334155;
+  --hero: linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%); /* weiß → violet-50 */
+  --deco-1: #8b5cf6; /* violet-500 */
+  --deco-2: #6366f1; /* indigo-500 */
+  --deco-3: #8b5cf6;
+  --deco-4: #a5b4fc; /* indigo-300 */
+  --deco-5: #8b5cf6;
+  --deco-opacity: 0;
 }
 
 /* Dunkel: Nachtblau statt Schwarz, mit leuchtenden Pastell-Akzenten. */
@@ -109,10 +110,16 @@
   --deco-3: #0ea5e9;
   --deco-4: #f59e0b;
   --deco-5: #14b8a6;
+  --deco-opacity: 1;
 }
 
 .bg-hero {
   background: var(--hero);
+}
+
+/* Farbkreise im Hintergrund: nur im dunklen Design sichtbar. */
+.deco-blob {
+  opacity: calc(var(--deco-opacity) * 0.3);
 }
 
 .btn-primary {
