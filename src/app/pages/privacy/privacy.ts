@@ -8,11 +8,8 @@ import { SeoService } from '../../shared/seo.service';
   selector: 'ms-privacy',
   imports: [IsPlaceholderPipe],
   template: `
-    <article class="prose max-w-3xl prose-invert">
+    <article class="prose-site prose prose-lg max-w-3xl">
       <h1>Datenschutzerklärung</h1>
-      <p class="placeholder not-prose inline-block text-sm">
-        [Platzhalter: Text vor dem Livegang prüfen bzw. mit einem Generator abgleichen]
-      </p>
 
       <h2>Verantwortlicher</h2>
       <p>
@@ -23,14 +20,18 @@ import { SeoService } from '../../shared/seo.service';
       <h2>Keine Cookies, kein Tracking</h2>
       <p>
         Diese Seite setzt keine Cookies, lädt keine Schriften oder Skripte von fremden Servern und
-        verwendet keine Analyse- oder Trackingdienste.
+        verwendet keine Analyse- oder Trackingdienste. Ob du das helle oder dunkle Design gewählt
+        hast, speichert nur dein eigener Browser (im sogenannten Local Storage); an mich wird davon
+        nichts übertragen.
       </p>
 
       <h2>Server-Protokolle</h2>
       <p>
-        Beim Aufruf der Seite speichert der Webserver (V-Server bei der netcup GmbH, Karlsruhe)
-        technisch notwendige Zugriffsdaten: IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse,
-        Browser-Kennung und Referrer. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (sicherer und
+        Beim Aufruf der Seite speichert der Webserver (V-Server bei der netcup
+        <abbr title="Gesellschaft mit beschränkter Haftung">GmbH</abbr>, Karlsruhe) technisch
+        notwendige Zugriffsdaten: <abbr title="Internet-Protokoll">IP</abbr>-Adresse, Datum und
+        Uhrzeit, aufgerufene Adresse, Browser-Kennung und Referrer. Rechtsgrundlage ist Artikel 6
+        Absatz 1 Buchstabe f <abbr title="Datenschutz-Grundverordnung">DSGVO</abbr> (sicherer und
         stabiler Betrieb). Die Protokolle werden nach spätestens 14 Tagen gelöscht. Mit netcup
         besteht ein Vertrag zur Auftragsverarbeitung.
       </p>
@@ -38,7 +39,8 @@ import { SeoService } from '../../shared/seo.service';
       <h2>Kontakt per E-Mail</h2>
       <p>
         Wenn du mir schreibst, verarbeite ich deine Angaben nur, um deine Nachricht zu beantworten
-        (Art. 6 Abs. 1 lit. b bzw. f DSGVO).
+        (Artikel 6 Absatz 1 Buchstabe b beziehungsweise f
+        <abbr title="Datenschutz-Grundverordnung">DSGVO</abbr>).
       </p>
 
       <h2>Deine Rechte</h2>

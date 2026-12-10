@@ -1,94 +1,102 @@
-<section class="relative py-8 sm:py-16" aria-labelledby="hero-title">
-  <div
-    class="pointer-events-none absolute -top-24 -left-24 -z-10 size-96 rounded-full bg-emerald-500/10 blur-3xl"
-    aria-hidden="true"
-  ></div>
-  <p class="font-mono text-sm text-emerald-400">Hallo, ich bin</p>
-  <h1 id="hero-title" class="mt-2 text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
-    {{ profile.name }}
-  </h1>
-  <p class="mt-3 text-xl font-medium text-slate-300 sm:text-2xl">
-    {{ profile.role }} <span class="text-slate-500">· {{ profile.location }}</span>
-  </p>
-  <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-400">{{ profile.tagline }}</p>
-  <div class="mt-8 flex flex-wrap gap-3">
-    <a
-      routerLink="/projekte"
-      class="rounded-lg bg-emerald-400 px-5 py-2.5 font-semibold text-slate-950 transition hover:bg-emerald-300"
-      >Projekte ansehen</a
-    >
-    <a
-      href="https://github.com/Fossel"
-      class="rounded-lg border border-white/15 px-5 py-2.5 font-semibold text-white transition hover:border-white/40"
-      >GitHub</a
-    >
-    <a
-      routerLink="/ueber-mich"
-      fragment="kontakt"
-      class="rounded-lg px-5 py-2.5 font-semibold text-slate-300 transition hover:text-white"
-      >Kontakt →</a
-    >
+<section
+  class="grid items-center gap-10 rounded-3xl bg-tint px-6 py-10 sm:px-10 sm:py-14 md:grid-cols-[1fr_auto]"
+  aria-labelledby="hero-title"
+>
+  <div>
+    <p class="text-lg font-semibold text-accent">Moin, ich bin</p>
+    <h1 id="hero-title" class="mt-1 text-4xl font-extrabold tracking-tight text-ink sm:text-6xl">
+      {{ profile.name }}
+    </h1>
+    <p class="mt-3 text-xl font-semibold text-ink sm:text-2xl">
+      {{ profile.role }} <span class="font-normal text-muted">aus {{ profile.location }}</span>
+    </p>
+    <p class="mt-5 max-w-2xl text-lg text-muted">{{ profile.tagline }}</p>
+    <ul class="mt-8 flex flex-wrap gap-3">
+      <li>
+        <a
+          routerLink="/projekte"
+          class="inline-flex min-h-11 items-center rounded-lg bg-accent px-5 font-semibold text-on-accent hover:underline"
+          >Meine Projekte ansehen</a
+        >
+      </li>
+      <li>
+        <a
+          routerLink="/ueber-mich"
+          class="inline-flex min-h-11 items-center rounded-lg border-2 border-strong-line px-5 font-semibold text-ink hover:bg-page"
+          >Mehr über mich</a
+        >
+      </li>
+    </ul>
   </div>
+  <img
+    src="mirco-steinau.webp"
+    width="240"
+    height="240"
+    alt="Porträtfoto von Mirco Steinau"
+    class="size-44 rounded-full border-4 border-page object-cover shadow-lg sm:size-60"
+  />
+</section>
 
-  <pre
-    class="mt-12 hidden max-w-xl overflow-x-auto rounded-xl border border-white/10 bg-slate-900/70 p-5 font-mono text-sm leading-relaxed text-slate-300 sm:block"
-    aria-hidden="true"
-  ><span class="text-slate-500">$</span> git push origin main
-<span class="text-slate-500">→</span> GitHub Actions: build &amp; deploy
-<span class="text-emerald-400">✔</span> live auf mircosteinau.de</pre>
+<section class="mt-16" aria-labelledby="job-title">
+  <ms-section-heading headingId="job-title" kicker="Heute" title="Was ich beruflich mache" />
+  <div class="mt-6 rounded-2xl border border-line bg-surface p-6 sm:p-8">
+    <p class="text-muted">{{ currentJob.period }}</p>
+    <h3 class="mt-1 text-xl font-bold text-ink">{{ currentJob.title }}</h3>
+    <p class="font-semibold text-accent" [innerHTML]="currentJob.place | abbr"></p>
+    <ul class="mt-4 max-w-3xl list-disc space-y-1 pl-5 text-muted">
+      @for (item of currentJob.highlights; track item) {
+        <li [innerHTML]="item | abbr"></li>
+      }
+    </ul>
+    <p class="mt-6">
+      <a
+        routerLink="/ueber-mich"
+        fragment="werdegang"
+        class="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
+        >Zum vollständigen Werdegang</a
+      >
+    </p>
+  </div>
 </section>
 
 <section class="mt-16" aria-labelledby="projects-title">
-  <div class="flex items-end justify-between gap-4">
-    <ms-section-heading id="projects-title" kicker="// projekte" title="Woran ich arbeite" />
-    <a routerLink="/projekte" class="shrink-0 text-sm text-emerald-300 hover:text-emerald-200"
-      >Alle Projekte →</a
-    >
-  </div>
-  <div class="mt-8 grid gap-5 sm:grid-cols-2">
+  <ms-section-heading
+    headingId="projects-title"
+    kicker="Projekte"
+    title="Woran ich in meiner Freizeit baue"
+  />
+  <div class="mt-6 grid gap-5 md:grid-cols-3">
     @for (project of projects; track project.slug) {
       <ms-project-card [project]="project" />
     }
   </div>
+  <p class="mt-6">
+    <a
+      routerLink="/projekte"
+      class="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
+      >Alle Projekte ansehen</a
+    >
+  </p>
 </section>
 
-<section class="mt-20" aria-labelledby="skills-title">
-  <ms-section-heading id="skills-title" kicker="// skills" title="Womit ich arbeite" />
-  <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+<section class="mt-16" aria-labelledby="skills-title">
+  <ms-section-heading headingId="skills-title" kicker="Kenntnisse" title="Womit ich arbeite" />
+  <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
     @for (group of profile.skills; track group.name) {
-      <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-        <h3 class="font-semibold text-white">{{ group.name }}</h3>
-        <ul class="mt-3 space-y-1.5 text-sm text-slate-400">
-          @for (item of group.items; track item) {
-            <li class="flex gap-2">
-              <span class="text-emerald-400" aria-hidden="true">▹</span>{{ item }}
-            </li>
-          }
-        </ul>
+      <div class="rounded-2xl border border-line bg-surface p-5">
+        <h3 class="font-bold text-ink">{{ group.name }}</h3>
+        <div class="mt-3">
+          <ms-tech-list [items]="group.items" [label]="group.name" />
+        </div>
       </div>
     }
   </div>
 </section>
 
-<section class="mt-20" aria-labelledby="blog-title">
-  <div class="flex items-end justify-between gap-4">
-    <ms-section-heading id="blog-title" kicker="// blog" title="Zuletzt geschrieben" />
-    <a routerLink="/blog" class="shrink-0 text-sm text-emerald-300 hover:text-emerald-200"
-      >Alle Beiträge →</a
-    >
-  </div>
-  <div class="mt-4">
-    <ms-post-list [posts]="posts" />
-  </div>
-</section>
-
-<section
-  class="mt-20 rounded-2xl border border-emerald-400/20 bg-emerald-400/5 p-8 sm:p-10"
-  aria-labelledby="contact-title"
->
-  <h2 id="contact-title" class="text-2xl font-bold text-white">Lust auf ein Projekt?</h2>
-  <p class="mt-2 max-w-xl text-slate-300">
-    Ich freue mich über Nachrichten zu Webanwendungen, Turnieren oder KI im Entwickleralltag.
+<section class="mt-16 rounded-3xl bg-tint p-8 sm:p-10" aria-labelledby="contact-title">
+  <h2 id="contact-title" class="text-2xl font-bold text-ink">Lust auf einen Austausch?</h2>
+  <p class="mt-2 max-w-2xl text-muted">
+    Ich freue mich über Nachrichten zu Angular, Barrierefreiheit, Turnieren oder Aquarien.
   </p>
   <p class="mt-5">
     @if (profile.email | isPlaceholder) {
@@ -96,8 +104,8 @@
     } @else {
       <a
         [href]="'mailto:' + profile.email"
-        class="font-mono text-lg text-emerald-300 hover:text-emerald-200"
-        >{{ profile.email }}</a
+        class="inline-flex min-h-11 items-center rounded-lg bg-accent px-5 font-semibold text-on-accent hover:underline"
+        >E-Mail an {{ profile.email }} schreiben</a
       >
     }
   </p>

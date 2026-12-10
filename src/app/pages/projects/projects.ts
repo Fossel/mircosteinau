@@ -9,13 +9,13 @@ import { SeoService } from '../../shared/seo.service';
   imports: [ProjectCard],
   template: `
     <header>
-      <p class="font-mono text-sm text-emerald-400">// projekte</p>
-      <h1 class="mt-1 text-4xl font-extrabold tracking-tight text-white">Projekte</h1>
-      <p class="mt-4 max-w-2xl text-lg text-slate-400">
-        Was ich gebaut habe und woran ich gerade arbeite.
+      <h1 class="text-4xl font-extrabold tracking-tight text-ink">Projekte</h1>
+      <p class="mt-4 max-w-2xl text-lg text-muted">
+        Was ich neben dem Job gebaut habe und woran ich gerade arbeite.
       </p>
     </header>
-    <div class="mt-10 grid gap-5 sm:grid-cols-2">
+    <h2 class="sr-only">Alle Projekte</h2>
+    <div class="mt-10 grid gap-5 md:grid-cols-2">
       @for (project of projects; track project.slug) {
         <ms-project-card [project]="project" />
       }
@@ -28,7 +28,8 @@ export class Projects {
   constructor() {
     inject(SeoService).set({
       title: 'Projekte',
-      description: 'Projekte von Mirco Steinau: Webanwendungen mit Angular, NestJS und KI.',
+      description:
+        'Projekte von Mirco Steinau: turnieronline.de, aquariumhelfer.de und mehr – gebaut mit Angular.',
       path: '/projekte',
     });
   }

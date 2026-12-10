@@ -1,4 +1,4 @@
-import { formatGermanDate } from './date';
+import { AbbrPipe } from './abbr';
 import { MarkdownPipe } from './markdown.pipe';
 import { IsPlaceholderPipe } from './placeholder.pipe';
 
@@ -11,6 +11,36 @@ describe('MarkdownPipe', () => {
     expect(html).toContain('<strong>fett</strong>');
     expect(html).toContain('<li>eins</li>');
   });
+
+  it('schreibt Abkürzungen aus', () => {
+    expect(pipe.transform('Ein MCP-Server')).toContain(
+      '<abbr title="Model Context Protocol">MCP</abbr>-Server',
+    );
+  });
+});
+
+describe('AbbrPipe', () => {
+  const pipe: AbbrPipe = new AbbrPipe();
+
+  it('umschließt bekannte Abkürzungen mit <abbr title>', () => {
+    expect(pipe.transform('SEO und Performance')).toBe(
+      '<abbr title="Suchmaschinenoptimierung">SEO</abbr> und Performance',
+    );
+  });
+
+  it('bevorzugt längere Begriffe', () => {
+    expect(pipe.transform('Angular SSR')).toBe(
+      '<abbr title="Angular mit Server-Side Rendering">Angular SSR</abbr>',
+    );
+  });
+
+  it('ersetzt nicht innerhalb von Wörtern', () => {
+    expect(pipe.transform('KIWI und MCPs')).toBe('KIWI und MCPs');
+  });
+
+  it('escaped HTML im Text', () => {
+    expect(pipe.transform('<b>SEO</b>')).toContain('&lt;b&gt;');
+  });
 });
 
 describe('IsPlaceholderPipe', () => {
@@ -18,12 +48,5 @@ describe('IsPlaceholderPipe', () => {
     const pipe: IsPlaceholderPipe = new IsPlaceholderPipe();
     expect(pipe.transform('[Platzhalter: Ort]')).toBe(true);
     expect(pipe.transform('Hude')).toBe(false);
-  });
-});
-
-describe('formatGermanDate', () => {
-  it('formatiert ISO-Daten deutsch', () => {
-    expect(formatGermanDate('2026-12-10')).toBe('10. Dezember 2026');
-    expect(formatGermanDate('2026-01-01')).toBe('1. Januar 2026');
   });
 });

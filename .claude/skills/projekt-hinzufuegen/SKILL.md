@@ -18,10 +18,12 @@ Benötigt:
 
 - **Titel** und **ein Satz** Zusammenfassung (für Karte und Meta-Description, max. ~160 Zeichen)
 - **Beschreibung** (Markdown): Was ist es, welches Problem löst es, was war Mircos Rolle,
-  was ist technisch interessant. Gern mit `### Zwischenüberschriften` und Listen.
+  was ist technisch interessant. Gern mit `## Zwischenüberschriften` (nie `#` oder `###`) und
+  Listen. Abkürzungen beim ersten Auftreten ausschreiben.
 - **Technologien** (`tech`), **Status** (`live`, `in-arbeit`, `archiviert`), **Zeitraum**
-- **Links** (nur `https://`), z. B. „Zur Seite“, „Quellcode auf GitHub“
-- **featured**: Soll es auf der Startseite stehen? (Startseite zeigt idealerweise 2 oder 4)
+- **Links** (nur `https://`) mit eindeutigem Linktext, z. B. „meineapp.de besuchen“,
+  „Quellcode von meineapp auf GitHub“ – nie nur „Zur Seite“ (WCAG 2.4.9)
+- **featured**: Soll es auf der Startseite stehen? (Startseite zeigt idealerweise 3)
 
 Nichts erfinden. Was Mirco nicht weiß oder nicht sagen will: `placeholder('…')`.
 
@@ -39,7 +41,9 @@ npm run format
 npm run verify
 ```
 
-Die Tests in `src/content/content.spec.ts` prüfen eindeutige Slugs und https-Links. Optional mit
+Die Tests in `src/content/content.spec.ts` prüfen eindeutige Slugs, https-Links,
+Überschriftenebenen und dass jede Abkürzung in `src/content/glossary.ts` steht (sonst dort
+ergänzen). Optional mit
 `npm start` die Seiten `/projekte` und `/projekte/<slug>` ansehen.
 
 ## 4. Abschließen

@@ -7,7 +7,16 @@
       name="description"
       content="Persönliche Webseite von Mirco Steinau, Full-Stack-Entwickler (Angular, Node.js, KI)."
     />
-    <meta name="theme-color" content="#020617" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var d = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (d) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />

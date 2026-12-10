@@ -1,51 +1,73 @@
 <a
   href="#inhalt"
-  class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-emerald-400 focus:px-3 focus:py-2 focus:text-slate-950"
+  class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-3 focus:font-semibold focus:text-on-accent"
   >Zum Inhalt springen</a
 >
 
-<header class="sticky top-0 z-40 border-b border-white/5 bg-slate-950/80 backdrop-blur">
-  <nav
-    class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4"
-    aria-label="Hauptnavigation"
-  >
-    <a routerLink="/" class="group flex items-center gap-2 font-semibold text-white">
+<header class="border-b border-line bg-page">
+  <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 py-3">
+    <a routerLink="/" class="flex min-h-11 items-center gap-3 rounded-lg font-bold text-ink">
       <span
-        class="grid size-8 place-items-center rounded-lg bg-emerald-400 font-mono text-sm font-bold text-slate-950 transition group-hover:rotate-6"
+        class="grid size-10 place-items-center rounded-xl bg-accent font-mono text-sm text-on-accent"
         aria-hidden="true"
         >MS</span
       >
-      <span class="hidden sm:inline">{{ profile.name }}</span>
+      <span>{{ profile.name }}<span class="sr-only">, zur Startseite</span></span>
     </a>
-    <ul class="flex items-center gap-1 text-sm">
-      @for (item of nav; track item.path) {
-        <li>
-          <a
-            [routerLink]="item.path"
-            routerLinkActive="text-emerald-300 bg-white/5"
-            ariaCurrentWhenActive="page"
-            class="rounded-md px-3 py-2 text-slate-300 transition hover:bg-white/5 hover:text-white"
-            >{{ item.label }}</a
-          >
-        </li>
-      }
-    </ul>
-  </nav>
+    <div class="flex flex-wrap items-center gap-2">
+      <nav aria-label="Hauptnavigation">
+        <ul class="flex items-center gap-1">
+          @for (item of nav; track item.path) {
+            <li>
+              <a
+                [routerLink]="item.path"
+                routerLinkActive="bg-tint underline decoration-2 underline-offset-8"
+                ariaCurrentWhenActive="page"
+                class="inline-flex min-h-11 items-center rounded-lg px-3 font-semibold text-ink hover:bg-tint"
+                >{{ item.label }}</a
+              >
+            </li>
+          }
+        </ul>
+      </nav>
+      <ms-theme-toggle />
+    </div>
+  </div>
 </header>
 
-<main id="inhalt" class="mx-auto max-w-5xl px-5 py-12 sm:py-16">
+<main id="inhalt" tabindex="-1" class="mx-auto max-w-5xl px-5 py-12 outline-none sm:py-16">
   <router-outlet />
 </main>
 
-<footer class="border-t border-white/5">
+<footer class="border-t border-line bg-surface">
   <div
-    class="mx-auto flex max-w-5xl flex-col gap-3 px-5 py-8 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between"
+    class="mx-auto flex max-w-5xl flex-col gap-3 px-5 py-6 text-muted sm:flex-row sm:items-center sm:justify-between"
   >
     <p>© {{ year }} {{ profile.name }}</p>
-    <ul class="flex flex-wrap gap-4">
-      <li><a href="https://github.com/Fossel" class="hover:text-white">GitHub</a></li>
-      <li><a routerLink="/impressum" class="hover:text-white">Impressum</a></li>
-      <li><a routerLink="/datenschutz" class="hover:text-white">Datenschutz</a></li>
-    </ul>
+    <nav aria-label="Rechtliches und Profile">
+      <ul class="flex flex-wrap gap-2">
+        <li>
+          <a
+            href="https://github.com/Fossel"
+            class="inline-flex min-h-11 items-center px-2 text-ink underline underline-offset-4"
+            >GitHub-Profil</a
+          >
+        </li>
+        <li>
+          <a
+            routerLink="/impressum"
+            class="inline-flex min-h-11 items-center px-2 text-ink underline underline-offset-4"
+            >Impressum</a
+          >
+        </li>
+        <li>
+          <a
+            routerLink="/datenschutz"
+            class="inline-flex min-h-11 items-center px-2 text-ink underline underline-offset-4"
+            >Datenschutz</a
+          >
+        </li>
+      </ul>
+    </nav>
   </div>
 </footer>
