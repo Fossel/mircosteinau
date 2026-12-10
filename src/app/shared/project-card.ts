@@ -1,40 +1,43 @@
 import { Component, input, InputSignal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Project } from '../../content/types';
+import { AbbrPipe } from './abbr';
 import { IsPlaceholderPipe } from './placeholder.pipe';
 import { StatusBadge } from './status-badge';
+import { TechList } from './tech-list';
 
+/**
+ * Projektkarte. Der Titel ist der Link (eindeutiger Linktext, WCAG 2.4.9); die ganze Karte ist
+ * per Pseudo-Element klickbar, ohne dass Screenreader den ganzen Karteninhalt als Link vorlesen.
+ */
 @Component({
   selector: 'ms-project-card',
-  imports: [RouterLink, IsPlaceholderPipe, StatusBadge],
+  imports: [RouterLink, IsPlaceholderPipe, StatusBadge, TechList, AbbrPipe],
   template: `
     @let p = project();
-    <a
-      [routerLink]="['/projekte', p.slug]"
-      class="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition hover:-translate-y-0.5 hover:border-emerald-400/40 hover:bg-white/[0.05]"
+    <article
+      class="relative flex h-full flex-col rounded-2xl border border-line bg-surface p-6 shadow-sm hover:shadow-md motion-safe:transition-shadow"
     >
       <div class="flex items-start justify-between gap-3">
-        <h3
-          class="text-lg font-semibold text-white group-hover:text-emerald-300"
-          [class.placeholder]="p.title | isPlaceholder"
-        >
-          {{ p.title }}
+        <h3 class="text-xl font-bold text-ink">
+          <a
+            [routerLink]="['/projekte', p.slug]"
+            class="underline decoration-2 underline-offset-4 after:absolute after:inset-0 after:rounded-2xl hover:text-accent"
+            [class.placeholder]="p.title | isPlaceholder"
+            >{{ p.title }}</a
+          >
         </h3>
         <ms-status-badge [status]="p.status" />
       </div>
-      <p class="mt-3 flex-1 text-sm leading-relaxed text-slate-400">
-        <span [class.placeholder]="p.summary | isPlaceholder">{{ p.summary }}</span>
+      <p class="mt-3 flex-1 text-muted">
+        <span [class.placeholder]="p.summary | isPlaceholder" [innerHTML]="p.summary | abbr"></span>
       </p>
       @if (p.tech.length) {
-        <ul class="mt-5 flex flex-wrap gap-2" aria-label="Technologien">
-          @for (tech of p.tech; track tech) {
-            <li class="rounded-full bg-slate-800 px-2.5 py-1 font-mono text-xs text-slate-300">
-              {{ tech }}
-            </li>
-          }
-        </ul>
+        <div class="relative mt-5">
+          <ms-tech-list [items]="p.tech" />
+        </div>
       }
-    </a>
+    </article>
   `,
 })
 export class ProjectCard {

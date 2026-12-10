@@ -1,17 +1,7 @@
-import { posts } from './blog/posts';
 import { projects } from './projects';
-import { BlogPost, Project } from './types';
+import { Project } from './types';
 
 export { profile } from './profile';
-
-/** Blogposts, neueste zuerst. */
-export function sortedPosts(): BlogPost[] {
-  return [...posts].sort((a: BlogPost, b: BlogPost) => b.date.localeCompare(a.date));
-}
-
-export function findPost(slug: string): BlogPost | undefined {
-  return posts.find((post: BlogPost) => post.slug === slug);
-}
 
 export function allProjects(): Project[] {
   return projects;

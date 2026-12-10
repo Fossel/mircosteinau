@@ -6,12 +6,12 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink],
   template: `
     <div class="py-16 text-center">
-      <p class="font-mono text-6xl font-bold text-emerald-400">404</p>
-      <h1 class="mt-4 text-2xl font-bold text-white">Diese Seite gibt es nicht.</h1>
-      <p class="mt-2 text-slate-400">Vielleicht ein Tippfehler in der Adresse?</p>
+      <p class="font-mono text-6xl font-bold text-accent" aria-hidden="true">404</p>
+      <h1 class="mt-4 text-3xl font-bold text-ink">Diese Seite gibt es nicht (Fehler 404)</h1>
+      <p class="mt-2 text-lg text-muted">Vielleicht ein Tippfehler in der Adresse?</p>
       <a
         routerLink="/"
-        class="mt-8 inline-block rounded-lg bg-emerald-400 px-5 py-2.5 font-semibold text-slate-950 hover:bg-emerald-300"
+        class="mt-8 inline-flex min-h-11 items-center rounded-lg bg-accent px-5 font-semibold text-on-accent hover:underline"
         >Zur Startseite</a
       >
     </div>

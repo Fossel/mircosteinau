@@ -1,6 +1,6 @@
 ---
 name: profil-aktualisieren
-description: Aktualisiert Mircos Profil auf der Webseite – Über-mich-Text, Rolle, Skills, Werdegang, Kontakt, Links, Impressum – und füllt offene Platzhalter. Verwenden bei „aktualisiere meine Skills“, „neuer Job“, „trag meine Mail ein“, „was fehlt noch auf der Seite?“.
+description: Aktualisiert Mircos Profil auf der Webseite – Über-mich-Text, Rolle, Skills, Werdegang, Ausbildung, Kontakt, Links, Impressum – und füllt offene Platzhalter, auch aus einem Lebenslauf. Verwenden bei „aktualisiere meine Skills“, „neuer Job“, „trag meine Mail ein“, „was fehlt noch auf der Seite?“.
 ---
 
 # Profil aktualisieren
@@ -28,13 +28,17 @@ Impressum (Pflichtangabe nach § 5 DDG).
 - `role`, `location`, `tagline`: erscheinen im Kopf der Startseite und in Meta-Tags.
 - `about`: Absätze für „Über mich“. Ich-Form, du-Ansprache.
 - `skills`: Gruppen mit je 4–6 Einträgen. Nur, was Mirco wirklich einsetzt.
-- `career`: neueste Station zuerst.
+- `career`: neueste Station zuerst; `highlights` als kurze Stichpunkte, `tech` als Liste.
+- `education`: neueste zuerst; `note` für Abschluss oder Zusatz.
+- `languages`: Sprachkenntnisse.
 - `links`: nur `https://`. Platzhalter-Links haben `url: ''`.
 
 ## Regeln
 
 - Nichts erfinden: keine Arbeitgeber, Abschlüsse, Jahreszahlen oder Kunden ohne Mircos Angabe.
-- Private Daten (Telefonnummer, private Adresse außerhalb des Impressums) nur auf ausdrücklichen
-  Wunsch.
+- Nie auf die Seite: Telefonnummer, Geburtsdatum, Familienstand, private Adresse außerhalb des
+  Impressums – auch wenn sie im Lebenslauf stehen.
+- Neue Abkürzungen (z. B. ein Tool wie „AWS“) in `src/content/glossary.ts` ergänzen, sonst
+  schlägt der Test fehl. Linktexte eindeutig formulieren („xyz.de besuchen“).
 - Danach `npm run format && npm run verify`, Branch `feature/profil-<thema>`, Pull Request nach
   `main`. Nicht selbst mergen.

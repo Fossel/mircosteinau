@@ -5,14 +5,13 @@ Diese Datei gilt für alle, die hier arbeiten: Menschen und AI-Agenten. Festgele
 
 ## Worum es geht
 
-Die Seite stellt Mirco als Entwickler dar: Startseite, Projekte, Blog, Über mich, Impressum,
-Datenschutz. Inhalte werden möglichst mit KI gepflegt. Dafür gibt es Skills in
+Die Seite stellt Mirco als Entwickler dar: Startseite, Projekte, Über mich (Werdegang,
+Ausbildung, Kenntnisse), Impressum, Datenschutz. Einen Blog gibt es bewusst nicht. Inhalte werden möglichst mit KI gepflegt. Dafür gibt es Skills in
 `.claude/skills/` – nutze sie, wenn eine Aufgabe dazu passt:
 
 | Aufgabe                                                | Skill                  |
 | ------------------------------------------------------ | ---------------------- |
 | Neues Projekt auf die Seite bringen                    | `projekt-hinzufuegen`  |
-| Blogpost schreiben oder überarbeiten                   | `blogpost-schreiben`   |
 | Profil, Skills, Werdegang, Kontakt, Platzhalter füllen | `profil-aktualisieren` |
 | Änderung live bringen, Deploy prüfen oder reparieren   | `deployen`             |
 
@@ -21,7 +20,8 @@ Datenschutz. Inhalte werden möglichst mit KI gepflegt. Dafür gibt es Skills in
 - Angular 22 (Standalone-Komponenten, Signals, neue Control-Flow-Syntax `@if`/`@for`)
 - **Statisches Prerendering** (`outputMode: "static"`): jede Route wird beim Build zu HTML
 - Tailwind CSS 4 (+ `@tailwindcss/typography` für Markdown-Texte)
-- Markdown über `marked`, `.md`-Dateien werden als Text importiert (`angular.json` → `loader`)
+- Projekttexte in Markdown über `marked` (Zwischenüberschriften ab `##`)
+- Helles und dunkles Design über CSS-Variablen in `src/styles.css` (Klasse `dark` am `<html>`)
 - Tests: Vitest über `ng test`
 - Auslieferung: Nginx im Docker-Container, Host-Nginx mit Let's Encrypt auf dem netcup-V-Server
 
@@ -30,13 +30,12 @@ Datenschutz. Inhalte werden möglichst mit KI gepflegt. Dafür gibt es Skills in
 ```text
 src/content/profile.ts        Name, Rolle, Über-mich-Texte, Skills, Werdegang, Links
 src/content/projects.ts       Projekte (Reihenfolge = Anzeige-Reihenfolge)
-src/content/blog/posts.ts     Verzeichnis der Blogposts
-src/content/blog/*.md         Blogpost-Texte (Markdown)
+src/content/glossary.ts       Ausgeschriebene Abkürzungen (für <abbr>, WCAG 3.1.4)
 src/content/placeholder.ts    placeholder('…') markiert noch offene Inhalte
 src/app/pages/                Seiten (eine Komponente pro Route)
 src/app/shared/               Wiederverwendbare Bausteine (Karten, Pipes, SEO)
 src/app/app.routes.ts         Routen
-src/app/app.routes.server.ts  Prerendering (Projekt-/Blog-Slugs kommen aus den Inhalten)
+src/app/app.routes.server.ts  Prerendering (Projekt-Slugs kommen aus den Inhalten)
 docker/                       Container-Nginx + Vorlage für den Host-Nginx
 .github/workflows/            CI (jeder PR) und Deploy (Push auf main)
 docs/DEPLOYMENT.md            Server-, DNS- und GitHub-Einrichtung
@@ -61,6 +60,20 @@ Inhalte gehören in `src/content/`, nicht in Templates. Templates lesen nur dara
    Servern; das steht so in der Datenschutzerklärung. Neue externe Quellen brauchen eine
    Anpassung der CSP in `docker/nginx.conf` und der Datenschutzerklärung.
 7. **Sprache:** Seiteninhalte und Commit-Messages auf Deutsch, du-Form auf der Seite.
+8. **Barrierefreiheit WCAG 2.2 AAA, ohne Ausnahme.** Konkret:
+   - Farben nur aus den Tokens in `src/styles.css` (`text-ink`, `text-muted`, `text-accent`,
+     `bg-page`, `bg-surface`, `bg-tint`, `bg-chip` …). Jede Text/Hintergrund-Kombination ≥ 7:1,
+     in Hell **und** Dunkel. Neue Farben vorher nachrechnen.
+   - Bedienelemente mindestens 44 × 44 Pixel (`min-h-11`), sichtbarer Fokus bleibt erhalten.
+   - Linktexte sind ohne Umgebung verständlich („turnieronline.de besuchen“, nicht „Mehr“).
+   - Genau eine `h1` pro Seite, keine übersprungenen Überschriftenebenen.
+   - Jede Abkürzung steht in `src/content/glossary.ts` (ein Test prüft die Inhalte); in
+     Templates `| abbr` bzw. `<abbr title>` verwenden.
+   - Bewegung nur mit `motion-safe:`; Bilder brauchen einen sinnvollen `alt`-Text.
+   - Einfache Sprache, kurze Sätze.
+   - Vor dem PR die Seite mit axe-core (Regeln `wcag2aaa`, `wcag22aa`) in Hell und Dunkel
+     prüfen: 0 Verstöße.
+9. **Private Daten:** Telefonnummer, Geburtsdatum und Familienstand gehören nicht auf die Seite.
 
 ## Befehle
 
@@ -92,4 +105,5 @@ git push -u origin feature/<thema>
   Hash in `docker/nginx.conf` bei `script-src` eintragen, alte Hashes entfernen.
 - **Neue Route:** in `app.routes.ts` eintragen. Routen mit Parameter brauchen in
   `app.routes.server.ts` ein `getPrerenderParams`, sonst entsteht keine HTML-Datei.
-- **Neue `.md`-Datei:** muss in `src/content/blog/posts.ts` importiert werden, sonst fehlt sie.
+- **Hell/Dunkel ohne Flackern:** Das kleine Skript in `src/index.html` setzt die Klasse `dark`
+  vor dem ersten Zeichnen. Wer es ändert, muss den neuen CSP-Hash eintragen.
