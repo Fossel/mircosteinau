@@ -1,11 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { profile } from '@content/content';
 import { Profile } from '@content/types';
+import { LinkHint } from '@shared/link-hint';
 import { SeoService } from '@shared/seo.service';
 
 @Component({
   selector: 'ms-privacy',
-  imports: [],
+  imports: [LinkHint],
   template: `
     <article class="prose-site prose prose-lg max-w-3xl">
       <h1>Datenschutzerklärung</h1>
@@ -13,7 +14,9 @@ import { SeoService } from '@shared/seo.service';
       <h2>Verantwortlicher</h2>
       <p>
         {{ profile.name }}, Anschrift siehe Impressum. E-Mail:
-        <a [href]="'mailto:' + profile.legalEmail">{{ profile.legalEmail }}</a>
+        <a [href]="'mailto:' + profile.legalEmail"
+          >{{ profile.legalEmail }}<ms-link-hint kind="mail"
+        /></a>
       </p>
 
       <h2>Keine Cookies, kein Tracking</h2>

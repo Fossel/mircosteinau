@@ -100,17 +100,19 @@
         <a
           [href]="'mailto:' + profile.email"
           class="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
-          >E-Mail an {{ profile.email }} schreiben</a
-        >
+          >E-Mail an {{ profile.email }} schreiben<ms-link-hint kind="mail"
+        /></a>
       }
     </li>
     @for (link of profile.links; track link.url) {
       <li>
         <a
           [href]="link.url"
+          target="_blank"
+          rel="noopener noreferrer"
           class="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
-          >{{ link.label }}</a
-        >
+          >{{ link.label }}<ms-link-hint kind="extern"
+        /></a>
       </li>
     }
   </ul>
