@@ -1,4 +1,3 @@
-import { placeholder } from '@content/placeholder';
 import { Profile } from '@content/types';
 
 /**
@@ -18,7 +17,8 @@ export const profile: Profile = {
     'Besonders wichtig sind mir Geschwindigkeit, Suchmaschinenoptimierung und Barrierefreiheit. Eine Seite soll für alle Menschen gut funktionieren: am Handy, mit Tastatur oder mit Screenreader.',
     'Privat baue ich eigene Projekte, zum Beispiel den Turnierplaner turnieronline.de. Dort probiere ich neue Technik aus und arbeite viel mit KI-Assistenten wie Claude Code.',
   ],
-  email: placeholder('Kontakt-E-Mail für die Seite, z. B. hallo@mircosteinau.de'),
+  email: 'hallo@mircosteinau.de',
+  legalEmail: 'kontakt@mircosteinau.de',
   links: [
     { label: 'GitHub-Profil von Mirco Steinau', url: 'https://github.com/Fossel' },
     { label: 'turnieronline.de besuchen', url: 'https://www.turnieronline.de' },

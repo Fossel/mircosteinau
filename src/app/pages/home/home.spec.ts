@@ -28,6 +28,12 @@ describe('Home', () => {
     expect(setMeta).toHaveBeenCalledWith(expect.objectContaining({ path: '/' }));
   });
 
+  it('bietet einen E-Mail-Link an hallo@mircosteinau.de', () => {
+    const link: HTMLAnchorElement | null = el.querySelector('a[href^="mailto:"]');
+    expect(link?.getAttribute('href')).toBe('mailto:hallo@mircosteinau.de');
+    expect(link?.textContent).toContain('E-Mail an hallo@mircosteinau.de schreiben');
+  });
+
   it('zeigt alle hervorgehobenen Projekte als Karten', () => {
     expect(el.querySelectorAll('ms-project-card').length).toBe(featuredProjects().length);
   });

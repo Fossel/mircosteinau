@@ -1,12 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { profile } from '@content/content';
 import { Profile } from '@content/types';
-import { IsPlaceholderPipe } from '@shared/placeholder.pipe';
 import { SeoService } from '@shared/seo.service';
 
 @Component({
   selector: 'ms-privacy',
-  imports: [IsPlaceholderPipe],
+  imports: [],
   template: `
     <article class="prose-site prose prose-lg max-w-3xl">
       <h1>Datenschutzerklärung</h1>
@@ -14,7 +13,7 @@ import { SeoService } from '@shared/seo.service';
       <h2>Verantwortlicher</h2>
       <p>
         {{ profile.name }}, Anschrift siehe Impressum. E-Mail:
-        <span [class.placeholder]="profile.email | isPlaceholder">{{ profile.email }}</span>
+        <a [href]="'mailto:' + profile.legalEmail">{{ profile.legalEmail }}</a>
       </p>
 
       <h2>Keine Cookies, kein Tracking</h2>

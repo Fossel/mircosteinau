@@ -38,7 +38,10 @@ export interface Profile {
   tagline: string;
   /** Absätze für „Über mich“. */
   about: string[];
+  /** Persönliche Adresse für Startseite und „Über mich“. */
   email: string;
+  /** Formale Adresse für Impressum und Datenschutz. */
+  legalEmail: string;
   links: ExternalLink[];
   skills: SkillGroup[];
   career: CareerEntry[];

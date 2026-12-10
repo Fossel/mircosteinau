@@ -34,6 +34,12 @@ describe('About', () => {
     }
   });
 
+  it('bietet einen E-Mail-Link an hallo@mircosteinau.de', () => {
+    const link: HTMLAnchorElement | null = el.querySelector('a[href^="mailto:"]');
+    expect(link?.getAttribute('href')).toBe('mailto:hallo@mircosteinau.de');
+    expect(link?.textContent).toContain('E-Mail an hallo@mircosteinau.de schreiben');
+  });
+
   it('zeigt alle Kenntnisse', () => {
     expect(el.textContent).toContain(profile.skills[0].items[0]);
   });
