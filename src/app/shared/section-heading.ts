@@ -1,5 +1,5 @@
 import { Component, computed, input, InputSignal, Signal } from '@angular/core';
-import { CHIP_CLASSES, Tone } from './tones';
+import { CHIP_CLASSES, Tone } from '@shared/tones';
 
 /** Abschnittsüberschrift (h2) mit farbigem, rein dekorativem Vorspann. */
 @Component({

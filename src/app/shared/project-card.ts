@@ -1,11 +1,11 @@
 import { Component, computed, input, InputSignal, Signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Project } from '../../content/types';
-import { AbbrPipe } from './abbr';
-import { IsPlaceholderPipe } from './placeholder.pipe';
-import { StatusBadge } from './status-badge';
-import { TechList } from './tech-list';
-import { DECO_VARS, Tone } from './tones';
+import { Project } from '@content/types';
+import { AbbrPipe } from '@shared/abbr';
+import { IsPlaceholderPipe } from '@shared/placeholder.pipe';
+import { StatusBadge } from '@shared/status-badge';
+import { TechList } from '@shared/tech-list';
+import { DECO_VARS, Tone } from '@shared/tones';
 
 /**
  * Projektkarte. Der Titel ist der Link (eindeutiger Linktext, WCAG 2.4.9); die ganze Karte ist

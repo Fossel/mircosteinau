@@ -1,8 +1,8 @@
 import { Component, inject } from '@angular/core';
-import { profile } from '../../../content/content';
-import { Profile } from '../../../content/types';
-import { IsPlaceholderPipe } from '../../shared/placeholder.pipe';
-import { SeoService } from '../../shared/seo.service';
+import { profile } from '@content/content';
+import { Profile } from '@content/types';
+import { IsPlaceholderPipe } from '@shared/placeholder.pipe';
+import { SeoService } from '@shared/seo.service';
 
 @Component({
   selector: 'ms-privacy',

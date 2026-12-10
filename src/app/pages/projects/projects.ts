@@ -1,9 +1,9 @@
 import { Component, inject } from '@angular/core';
-import { allProjects } from '../../../content/content';
-import { Project } from '../../../content/types';
-import { ProjectCard } from '../../shared/project-card';
-import { SeoService } from '../../shared/seo.service';
-import { Tone, toneAt } from '../../shared/tones';
+import { allProjects } from '@content/content';
+import { Project } from '@content/types';
+import { ProjectCard } from '@shared/project-card';
+import { SeoService } from '@shared/seo.service';
+import { Tone, toneAt } from '@shared/tones';
 
 @Component({
   selector: 'ms-projects',

@@ -1,9 +1,9 @@
-import { featuredProjects, findProject } from './content';
-import { ABBREVIATION_PATTERN, glossary, NOT_ABBREVIATIONS } from './glossary';
-import { isPlaceholder, placeholder } from './placeholder';
-import { profile } from './profile';
-import { projects } from './projects';
-import { Project } from './types';
+import { featuredProjects, findProject } from '@content/content';
+import { ABBREVIATION_PATTERN, glossary, NOT_ABBREVIATIONS } from '@content/glossary';
+import { isPlaceholder, placeholder } from '@content/placeholder';
+import { profile } from '@content/profile';
+import { projects } from '@content/projects';
+import { Project } from '@content/types';
 
 const SLUG: RegExp = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 

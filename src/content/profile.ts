@@ -1,5 +1,5 @@
-import { placeholder } from './placeholder';
-import { Profile } from './types';
+import { placeholder } from '@content/placeholder';
+import { Profile } from '@content/types';
 
 /**
  * Alles über Mirco an einer Stelle. Texte hier ändern, die Seite übernimmt sie überall

@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { glossary } from '../../content/glossary';
+import { glossary } from '@content/glossary';
 
 const TERMS: string[] = Object.keys(glossary).sort((a: string, b: string) => b.length - a.length);
 const ESCAPED: string[] = TERMS.map((term: string) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
