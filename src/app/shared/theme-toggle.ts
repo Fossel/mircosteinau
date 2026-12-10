@@ -1,5 +1,5 @@
 import { Component, computed, inject, Signal } from '@angular/core';
-import { ThemeService } from './theme.service';
+import { ThemeService } from '@shared/theme.service';
 
 /**
  * Schalter für das dunkle Design. Ein echter Umschalter (aria-pressed) mit sichtbarem Text,

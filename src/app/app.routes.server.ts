@@ -1,6 +1,6 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
-import { allProjects } from '../content/content';
-import { Project } from '../content/types';
+import { allProjects } from '@content/content';
+import { Project } from '@content/types';
 
 /**
  * Jede Seite wird beim Build als fertiges HTML erzeugt (statisches Prerendering). Für die

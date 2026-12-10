@@ -1,5 +1,5 @@
 import { Component, computed, input, InputSignal, Signal } from '@angular/core';
-import { ProjectStatus } from '../../content/types';
+import { ProjectStatus } from '@content/types';
 
 const LABELS: Record<ProjectStatus, string> = {
   live: 'Online',

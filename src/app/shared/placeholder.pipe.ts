@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { isPlaceholder } from '../../content/placeholder';
+import { isPlaceholder } from '@content/placeholder';
 
 /** `[class.placeholder]="text | isPlaceholder"` hebt noch offene Inhalte sichtbar hervor. */
 @Pipe({ name: 'isPlaceholder' })

@@ -1,14 +1,14 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { featuredProjects, profile } from '../../../content/content';
-import { Profile, Project } from '../../../content/types';
-import { AbbrPipe } from '../../shared/abbr';
-import { IsPlaceholderPipe } from '../../shared/placeholder.pipe';
-import { ProjectCard } from '../../shared/project-card';
-import { SectionHeading } from '../../shared/section-heading';
-import { SeoService } from '../../shared/seo.service';
-import { TechList } from '../../shared/tech-list';
-import { CHIP_CLASSES, DECO_VARS, Tone, toneAt } from '../../shared/tones';
+import { featuredProjects, profile } from '@content/content';
+import { Profile, Project } from '@content/types';
+import { AbbrPipe } from '@shared/abbr';
+import { IsPlaceholderPipe } from '@shared/placeholder.pipe';
+import { ProjectCard } from '@shared/project-card';
+import { SectionHeading } from '@shared/section-heading';
+import { SeoService } from '@shared/seo.service';
+import { TechList } from '@shared/tech-list';
+import { CHIP_CLASSES, DECO_VARS, Tone, toneAt } from '@shared/tones';
 
 interface Fact {
   text: string;

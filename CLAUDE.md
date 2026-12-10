@@ -77,7 +77,19 @@ Inhalte gehören in `src/content/`, nicht in Templates. Templates lesen nur dara
    - Einfache Sprache, kurze Sätze.
    - Vor dem PR die Seite mit axe-core (Regeln `wcag2aaa`, `wcag22aa`) in Hell und Dunkel
      prüfen: 0 Verstöße.
-9. **Private Daten:** Telefonnummer, Geburtsdatum und Familienstand gehören nicht auf die Seite.
+9. **Imports immer über Pfad-Aliase, nie relativ** (`./`, `../` verbietet ESLint):
+
+   | Alias        | Ordner             |
+   | ------------ | ------------------ |
+   | `@app/*`     | `src/app/*`        |
+   | `@pages/*`   | `src/app/pages/*`  |
+   | `@shared/*`  | `src/app/shared/*` |
+   | `@content/*` | `src/content/*`    |
+
+   Beispiel: `import { profile } from '@content/content';`. Neuer Ordner mit eigenem Alias →
+   in `tsconfig.json` unter `paths` eintragen.
+
+10. **Private Daten:** Telefonnummer, Geburtsdatum und Familienstand gehören nicht auf die Seite.
 
 ## Befehle
 

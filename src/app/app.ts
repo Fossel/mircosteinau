@@ -9,9 +9,9 @@ import {
   RouterOutlet,
 } from '@angular/router';
 import { filter } from 'rxjs';
-import { profile } from '../content/content';
-import { Profile } from '../content/types';
-import { ThemeToggle } from './shared/theme-toggle';
+import { profile } from '@content/content';
+import { Profile } from '@content/types';
+import { ThemeToggle } from '@shared/theme-toggle';
 
 interface NavItem {
   label: string;

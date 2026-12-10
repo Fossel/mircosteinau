@@ -1,6 +1,6 @@
 import { DOCUMENT, inject, Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { profile } from '../../content/content';
+import { profile } from '@content/content';
 
 export const SITE_URL: string = 'https://mircosteinau.de';
 

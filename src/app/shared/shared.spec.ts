@@ -1,6 +1,6 @@
-import { AbbrPipe } from './abbr';
-import { MarkdownPipe } from './markdown.pipe';
-import { IsPlaceholderPipe } from './placeholder.pipe';
+import { AbbrPipe } from '@shared/abbr';
+import { MarkdownPipe } from '@shared/markdown.pipe';
+import { IsPlaceholderPipe } from '@shared/placeholder.pipe';
 
 describe('MarkdownPipe', () => {
   const pipe: MarkdownPipe = new MarkdownPipe();

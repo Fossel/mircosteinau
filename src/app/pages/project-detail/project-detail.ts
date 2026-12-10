@@ -1,14 +1,14 @@
 import { Component, computed, effect, inject, input, InputSignal, Signal } from '@angular/core';
-import { findProject } from '../../../content/content';
-import { Project } from '../../../content/types';
-import { AbbrPipe } from '../../shared/abbr';
-import { Breadcrumb } from '../../shared/breadcrumb';
-import { MarkdownPipe } from '../../shared/markdown.pipe';
-import { IsPlaceholderPipe } from '../../shared/placeholder.pipe';
-import { SeoService } from '../../shared/seo.service';
-import { StatusBadge } from '../../shared/status-badge';
-import { TechList } from '../../shared/tech-list';
-import { NotFound } from '../not-found/not-found';
+import { findProject } from '@content/content';
+import { Project } from '@content/types';
+import { AbbrPipe } from '@shared/abbr';
+import { Breadcrumb } from '@shared/breadcrumb';
+import { MarkdownPipe } from '@shared/markdown.pipe';
+import { IsPlaceholderPipe } from '@shared/placeholder.pipe';
+import { SeoService } from '@shared/seo.service';
+import { StatusBadge } from '@shared/status-badge';
+import { TechList } from '@shared/tech-list';
+import { NotFound } from '@pages/not-found/not-found';
 
 @Component({
   selector: 'ms-project-detail',
