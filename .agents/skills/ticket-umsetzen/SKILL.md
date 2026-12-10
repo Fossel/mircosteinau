@@ -113,5 +113,5 @@ Nie ein Issue schließen, dessen PR noch offen ist oder ohne Merge geschlossen w
 - Direkt auf `develop` oder `main` pushen oder dort force-pushen.
 - `develop` in den Feature-Branch mergen (immer rebasen).
 - Einen PR selbst mergen. Mirco übernimmt per „Rebase and merge“; `develop` → `main` (live)
-  macht Mirco selbst.
+  macht Mirco selbst, per „Create a merge commit“ (AGENTS.md, Regel 3).
 - Tests abschalten, überspringen (`it.skip`, `xit`) oder Prüfungen lockern, um grün zu werden.
