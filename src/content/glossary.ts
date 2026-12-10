@@ -11,6 +11,7 @@ export const glossary: Record<string, string> = {
   CSS: 'Cascading Style Sheets',
   DDG: 'Digitale-Dienste-Gesetz',
   DSGVO: 'Datenschutz-Grundverordnung',
+  FC: 'Fußballclub',
   FIFA: 'Fußball-Videospielreihe, benannt nach dem Weltfußballverband',
   GmbH: 'Gesellschaft mit beschränkter Haftung',
   HTML5: 'Hypertext Markup Language, Version 5',

@@ -35,6 +35,11 @@ describe('About', () => {
     }
   });
 
+  it('erzählt vom Ehrenamt als Jugendtrainer und schreibt FC aus', () => {
+    expect(el.textContent).toContain('Jugendtrainer beim FC Hude');
+    expect(el.querySelector('abbr[title="Fußballclub"]')?.textContent).toBe('FC');
+  });
+
   it('kündigt an, dass der E-Mail-Link das E-Mail-Programm öffnet', () => {
     const link: HTMLAnchorElement | null = el.querySelector('a[href^="mailto:"]');
     expect(link?.textContent).toContain(LINK_HINTS.mail);

@@ -14,6 +14,9 @@ export const projects: Project[] = [
 legen Mannschaften, Gruppen, Spielfelder und Zeiten an, die App erzeugt den Spielplan, und alle
 Teilnehmer sehen Ergebnisse und Tabellen live auf dem Handy.
 
+Die Idee entstand bei einem Nikolausturnier. Die vorhandenen Turnierplaner haben mich nicht
+überzeugt, also habe ich einen eigenen gebaut.
+
 ## Was drinsteckt
 
 - **Spielplan-Algorithmus** mit mehreren Spielfeldern, Pausen und gemischten Gruppen
