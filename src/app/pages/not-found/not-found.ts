@@ -11,7 +11,7 @@ import { RouterLink } from '@angular/router';
       <p class="mt-2 text-lg text-muted">Vielleicht ein Tippfehler in der Adresse?</p>
       <a
         routerLink="/"
-        class="mt-8 inline-flex min-h-11 items-center rounded-lg bg-accent px-5 font-semibold text-on-accent hover:underline"
+        class="btn-primary mt-8 inline-flex min-h-11 items-center rounded-full px-6 font-bold shadow-md hover:underline"
         >Zur Startseite</a
       >
     </div>

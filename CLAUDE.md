@@ -21,7 +21,9 @@ Ausbildung, Kenntnisse), Impressum, Datenschutz. Einen Blog gibt es bewusst nich
 - **Statisches Prerendering** (`outputMode: "static"`): jede Route wird beim Build zu HTML
 - Tailwind CSS 4 (+ `@tailwindcss/typography` für Markdown-Texte)
 - Projekttexte in Markdown über `marked` (Zwischenüberschriften ab `##`)
-- Helles und dunkles Design über CSS-Variablen in `src/styles.css` (Klasse `dark` am `<html>`)
+- Helles und dunkles Design über CSS-Variablen in `src/styles.css` (Klasse `dark` am `<html>`).
+  **Hell ist Standard** (freundlich, warmes Weiß, Violett/Pink-Verläufe, bunte Pastell-Chips);
+  Dunkel nur, wenn jemand den Schalter benutzt. Bunte Töne über `src/app/shared/tones.ts`.
 - Tests: Vitest über `ng test`
 - Auslieferung: Nginx im Docker-Container, Host-Nginx mit Let's Encrypt auf dem netcup-V-Server
 
@@ -62,8 +64,9 @@ Inhalte gehören in `src/content/`, nicht in Templates. Templates lesen nur dara
 7. **Sprache:** Seiteninhalte und Commit-Messages auf Deutsch, du-Form auf der Seite.
 8. **Barrierefreiheit WCAG 2.2 AAA, ohne Ausnahme.** Konkret:
    - Farben nur aus den Tokens in `src/styles.css` (`text-ink`, `text-muted`, `text-accent`,
-     `bg-page`, `bg-surface`, `bg-tint`, `bg-chip` …). Jede Text/Hintergrund-Kombination ≥ 7:1,
-     in Hell **und** Dunkel. Neue Farben vorher nachrechnen.
+     `bg-page`, `bg-surface`, `bg-hero`, `btn-primary`, Chip-Töne aus `tones.ts` …). Jede
+     Text/Hintergrund-Kombination ≥ 7:1, in Hell **und** Dunkel, auch auf Verläufen. Neue Farben
+     vorher nachrechnen. Dekorative Kreise/Streifen tragen nie Text.
    - Bedienelemente mindestens 44 × 44 Pixel (`min-h-11`), sichtbarer Fokus bleibt erhalten.
    - Linktexte sind ohne Umgebung verständlich („turnieronline.de besuchen“, nicht „Mehr“).
    - Genau eine `h1` pro Seite, keine übersprungenen Überschriftenebenen.

@@ -16,13 +16,12 @@ export const profile: Profile = {
   about: [
     'Ich bin Mirco und entwickle seit 2015 Frontends für das Web. Seit 2018 arbeite ich als Software Engineer Frontend bei der hmmh multimedia AG in Bremen. Dort setze ich Portale und Webshops für Kunden um und bin im Team Ansprechpartner für die Frontend-Umsetzung komplexer Projekte.',
     'Besonders wichtig sind mir Geschwindigkeit, Suchmaschinenoptimierung und Barrierefreiheit. Eine Seite soll für alle Menschen gut funktionieren: am Handy, mit Tastatur oder mit Screenreader.',
-    'Privat baue ich eigene Projekte, zum Beispiel den Turnierplaner turnieronline.de und die Aquaristik-Seite aquariumhelfer.de. Dort probiere ich neue Technik aus und arbeite viel mit KI-Assistenten wie Claude Code.',
+    'Privat baue ich eigene Projekte, zum Beispiel den Turnierplaner turnieronline.de. Dort probiere ich neue Technik aus und arbeite viel mit KI-Assistenten wie Claude Code.',
   ],
   email: placeholder('Kontakt-E-Mail für die Seite, z. B. hallo@mircosteinau.de'),
   links: [
     { label: 'GitHub-Profil von Mirco Steinau', url: 'https://github.com/Fossel' },
     { label: 'turnieronline.de besuchen', url: 'https://www.turnieronline.de' },
-    { label: 'aquariumhelfer.de besuchen', url: 'https://www.aquariumhelfer.de' },
   ],
   skills: [
     {

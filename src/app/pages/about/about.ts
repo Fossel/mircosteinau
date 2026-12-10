@@ -5,6 +5,7 @@ import { AbbrPipe } from '../../shared/abbr';
 import { IsPlaceholderPipe } from '../../shared/placeholder.pipe';
 import { SeoService } from '../../shared/seo.service';
 import { TechList } from '../../shared/tech-list';
+import { Tone, toneAt } from '../../shared/tones';
 
 @Component({
   selector: 'ms-about',
@@ -13,6 +14,7 @@ import { TechList } from '../../shared/tech-list';
 })
 export class About {
   protected readonly profile: Profile = profile;
+  protected readonly toneAt: (index: number) => Tone = toneAt;
 
   constructor() {
     inject(SeoService).set({
