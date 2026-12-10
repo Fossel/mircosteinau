@@ -22,7 +22,7 @@ Ausbildung, Kenntnisse), Impressum, Datenschutz. Einen Blog gibt es bewusst nich
 - Tailwind CSS 4 (+ `@tailwindcss/typography` für Markdown-Texte)
 - Projekttexte in Markdown über `marked` (Zwischenüberschriften ab `##`)
 - Helles und dunkles Design über CSS-Variablen in `src/styles.css` (Klasse `dark` am `<html>`).
-  **Dunkel (Nachtblau) ist Standard**, Hell nur per Schalter. Dunkel darf bunt sein (Töne aus
+  **Startdesign folgt der Systemeinstellung**, der Schalter überschreibt das (gespeichert). Dunkel darf bunt sein (Töne aus
   `src/app/shared/tones.ts`); Hell bleibt bewusst ruhig: Grauweiß, ein Violett-Akzent, keine
   bunten Flächen (Mircos Wunsch).
 - Tests: Vitest über `ng test`
