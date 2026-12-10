@@ -116,7 +116,7 @@ Beim Turnierplaner sind dieselben drei Werte schon hinterlegt; sie können 1:1 �
 Solange die Secrets fehlen, überspringt der Workflow das Deployment mit einer Warnung statt rot
 zu werden.
 
-Test: Unter **Actions → Deploy → Run workflow** manuell starten, oder einen PR nach `main`
+Test: Unter **Actions → Deploy → Run workflow** manuell starten, oder `develop` nach `main`
 mergen.
 
 ## Betrieb

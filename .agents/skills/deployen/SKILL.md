@@ -8,7 +8,7 @@ description: Bringt Änderungen an mircosteinau.de live und prüft oder reparier
 ## So funktioniert es
 
 ```text
-Pull Request nach main ──(Mirco merged)──► Push auf main
+feature/NN-… ──PR──► develop ──(Mirco merged develop → main)──► Push auf main
   └─► .github/workflows/deploy.yml
         1. verify: npm ci, check, test, build
         2. deploy: SSH auf den V-Server → /opt/mircosteinau
@@ -22,8 +22,10 @@ Der Host-Nginx auf dem Server terminiert HTTPS für `mircosteinau.de` und leitet
 ## Änderung live bringen
 
 1. `npm run verify` muss grün sein.
-2. Branch pushen, Pull Request nach `main` öffnen.
-3. **Nicht selbst mergen.** Mirco merged; das Deployment startet dann automatisch.
+2. Änderungen laufen über Ticket, `feature/NN-…`-Branch und PR nach `develop`
+   (Skill `ticket-umsetzen`).
+3. **Nicht selbst mergen.** Mirco merged die PRs und bringt `develop` selbst nach `main`;
+   das Deployment startet dann automatisch.
    Ein manueller Neustart ohne Code-Änderung geht über „Run workflow“ beim Workflow „Deploy“
    (`workflow_dispatch`), nur auf Mircos Wunsch.
 
