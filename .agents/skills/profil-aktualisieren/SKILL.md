@@ -40,5 +40,6 @@ Impressum (Pflichtangabe nach § 5 DDG).
   Impressums – auch wenn sie im Lebenslauf stehen.
 - Neue Abkürzungen (z. B. ein Tool wie „AWS“) in `src/content/glossary.ts` ergänzen, sonst
   schlägt der Test fehl. Linktexte eindeutig formulieren („xyz.de besuchen“).
-- Danach `npm run format && npm run verify`, Branch `feature/profil-<thema>`, Pull Request nach
-  `main`. Nicht selbst mergen.
+- Danach `npm run format && npm run verify`. Ablauf aus dem Skill `ticket-umsetzen`: Ticket,
+  Branch `feature/NN-profil-<thema>` von `develop`, Pull Request nach `develop`, Skill
+  `pr-review`. Nicht selbst mergen.

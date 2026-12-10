@@ -24,8 +24,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - run: npm run check:repo
       - run: npm test
       - run: npm run build
+      - name: Barrierefreiheit (axe-core, WCAG 2.2 AAA, Hell + Dunkel)
+        run: |
+          npx playwright install --with-deps chromium
+          npm run a11y
 
   deploy:
     needs: verify
