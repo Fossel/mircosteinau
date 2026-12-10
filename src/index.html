@@ -2,18 +2,18 @@
 <html lang="de">
   <head>
     <meta charset="utf-8" />
-    <title>Mirco Steinau · Full-Stack-Entwickler</title>
+    <title>Mirco Steinau · Frontend-Entwickler</title>
     <meta
       name="description"
-      content="Persönliche Webseite von Mirco Steinau, Full-Stack-Entwickler (Angular, Node.js, KI)."
+      content="Persönliche Webseite von Mirco Steinau, Frontend-Entwickler aus Hude bei Oldenburg (Angular, barrierefreie Webseiten)."
     />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#fffbf5" />
     <script>
       (function () {
         try {
-          var t = localStorage.getItem('theme');
-          var d = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (d) document.documentElement.classList.add('dark');
+          if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
         } catch (e) {}
       })();
     </script>

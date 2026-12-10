@@ -51,7 +51,7 @@ import { NotFound } from '../not-found/not-found';
               <li>
                 <a
                   [href]="link.url"
-                  class="inline-flex min-h-11 items-center rounded-lg bg-accent px-5 font-semibold text-on-accent hover:underline"
+                  class="btn-primary inline-flex min-h-11 items-center rounded-full px-6 font-bold shadow-md hover:underline"
                   >{{ link.label }}</a
                 >
               </li>

@@ -1,4 +1,3 @@
-import { placeholder } from './placeholder';
 import { Project } from './types';
 
 /**
@@ -61,25 +60,6 @@ und \`generate_schedule\` auf. Danach steht das Turnier ganz normal auf turniero
     featured: true,
   },
   {
-    slug: 'aquariumhelfer',
-    title: 'aquariumhelfer.de',
-    summary:
-      'Meine eigene Seite rund um Aquaristik – und gleichzeitig meine Spielwiese für moderne Frontend-Technik.',
-    body: `Auf **aquariumhelfer.de** dreht sich alles um Aquarien. Für mich ist die Seite außerdem eine
-Lern- und Testumgebung: Neue Ideen probiere ich hier aus, bevor ich sie im Job einsetze.
-
-## Schwerpunkte
-
-- Angular mit Server-Side Rendering, damit jede Seite schnell lädt
-- Suchmaschinenoptimierung und Performance-Tuning
-- Ausprobieren neuer Werkzeuge, Frameworks und Coding-Standards`,
-    tech: ['Angular', 'Angular SSR', 'SEO', 'Performance'],
-    status: 'live',
-    period: placeholder('Seit wann gibt es die Seite?'),
-    links: [{ label: 'aquariumhelfer.de besuchen', url: 'https://www.aquariumhelfer.de' }],
-    featured: true,
-  },
-  {
     slug: 'mircosteinau-de',
     title: 'mircosteinau.de',
     summary:
@@ -106,6 +86,6 @@ Beispiel „Projekt hinzufügen“ oder „Profil aktualisieren“.
         url: 'https://github.com/Fossel/mircosteinau',
       },
     ],
-    featured: false,
+    featured: true,
   },
 ];

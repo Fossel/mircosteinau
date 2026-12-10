@@ -25,36 +25,99 @@
   --color-strong-line: var(--strong-line);
   --color-chip: var(--chip);
   --color-on-chip: var(--on-chip);
+
+  /* Bunte Farbpaare für Chips und Kennzeichnungen: Text auf Fläche jeweils ≥ 7:1. */
+  --color-violet-chip: var(--violet-chip);
+  --color-on-violet-chip: var(--on-violet-chip);
+  --color-sky-chip: var(--sky-chip);
+  --color-on-sky-chip: var(--on-sky-chip);
+  --color-amber-chip: var(--amber-chip);
+  --color-on-amber-chip: var(--on-amber-chip);
+  --color-mint-chip: var(--mint-chip);
+  --color-on-mint-chip: var(--on-mint-chip);
+  --color-rose-chip: var(--rose-chip);
+  --color-on-rose-chip: var(--on-rose-chip);
 }
 
+/*
+ * Hell ist der Standard. Warmes Weiß, kräftiges Violett als Akzent, pastellige Flächen.
+ * Bunte Streifen, Kreise und Verläufe sind reine Dekoration; jeder Text steht auf einer Fläche,
+ * gegen die er mindestens 7:1 erreicht.
+ */
 :root {
   color-scheme: light;
-  --page: #ffffff; /* white */
-  --surface: #fafaf9; /* stone-50 */
-  --tint: #f0fdfa; /* teal-50 */
-  --ink: #0f172a; /* slate-900, 17.9:1 auf page */
-  --muted: #334155; /* slate-700, ≥ 9.9:1 auf page/surface/tint */
-  --accent: #115e59; /* teal-800, 7.6:1 auf page, 7.3:1 auf tint */
-  --on-accent: #ffffff; /* 7.6:1 auf accent */
-  --line: #e2e8f0; /* slate-200, nur Dekoration */
-  --strong-line: #475569; /* slate-600, Rahmen von Bedienelementen */
-  --chip: #ccfbf1; /* teal-100 */
-  --on-chip: #134e4a; /* teal-900, 8.4:1 auf chip */
+  --page: #fffbf5; /* warmes Weiß */
+  --surface: #ffffff;
+  --tint: #ede9fe; /* violet-100 */
+  --ink: #1e1b4b; /* indigo-950, ≥ 13:1 auf allen hellen Flächen */
+  --muted: #374151; /* gray-700, ≥ 8.6:1 */
+  --accent: #5b21b6; /* violet-800, ≥ 7.5:1 auf allen hellen Flächen */
+  --on-accent: #ffffff; /* auf violet-800 9:1, auf fuchsia-800 8.2:1 */
+  --button-from: #5b21b6; /* violet-800 */
+  --button-to: #86198f; /* fuchsia-800 */
+  --line: #ede9fe;
+  --strong-line: #5b21b6;
+  --chip: #ede9fe;
+  --on-chip: #5b21b6; /* 7.6:1 */
+  --violet-chip: #ede9fe;
+  --on-violet-chip: #5b21b6; /* 7.6:1 */
+  --sky-chip: #e0f2fe;
+  --on-sky-chip: #1e40af; /* blue-800, 7.6:1 */
+  --amber-chip: #fef3c7;
+  --on-amber-chip: #9f1239; /* rose-800, 7.2:1 */
+  --mint-chip: #ccfbf1;
+  --on-mint-chip: #134e4a; /* teal-900, 8.4:1 */
+  --rose-chip: #ffe4e6;
+  --on-rose-chip: #831843; /* pink-900 */
+  --hero: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 45%, #fce7f3 75%, #fef3c7 100%);
+  --deco-1: #a78bfa; /* violet-400 */
+  --deco-2: #f472b6; /* pink-400 */
+  --deco-3: #38bdf8; /* sky-400 */
+  --deco-4: #fbbf24; /* amber-400 */
+  --deco-5: #2dd4bf; /* teal-400 */
 }
 
+/* Dunkel: Nachtblau statt Schwarz, mit leuchtenden Pastell-Akzenten. */
 .dark {
   color-scheme: dark;
-  --page: #020617; /* slate-950 */
-  --surface: #0f172a; /* slate-900 */
-  --tint: #0f172a;
-  --ink: #f8fafc; /* slate-50, 19.3:1 */
-  --muted: #cbd5e1; /* slate-300, ≥ 12:1 */
-  --accent: #5eead4; /* teal-300, ≥ 12:1 */
-  --on-accent: #020617; /* 13.6:1 auf accent */
-  --line: #1e293b; /* slate-800, nur Dekoration */
-  --strong-line: #94a3b8; /* slate-400 */
-  --chip: #1e293b; /* slate-800 */
-  --on-chip: #e2e8f0; /* slate-200, 11.9:1 */
+  --page: #0f172a; /* slate-900 */
+  --surface: #1e293b; /* slate-800 */
+  --tint: #1e1b4b; /* indigo-950 */
+  --ink: #f8fafc;
+  --muted: #cbd5e1; /* slate-300, ≥ 9.8:1 */
+  --accent: #c4b5fd; /* violet-300, ≥ 7.9:1 */
+  --on-accent: #0f172a;
+  --button-from: #c4b5fd; /* violet-300 */
+  --button-to: #f9a8d4; /* pink-300 */
+  --line: #334155;
+  --strong-line: #c4b5fd;
+  --chip: #312e81;
+  --on-chip: #e0e7ff;
+  --violet-chip: #2e1065; /* violet-950 */
+  --on-violet-chip: #ddd6fe;
+  --sky-chip: #082f49; /* sky-950 */
+  --on-sky-chip: #bae6fd;
+  --amber-chip: #451a03; /* amber-950 */
+  --on-amber-chip: #fde68a;
+  --mint-chip: #042f2e; /* teal-950 */
+  --on-mint-chip: #99f6e4;
+  --rose-chip: #500724; /* pink-950 */
+  --on-rose-chip: #fbcfe8;
+  --hero: linear-gradient(135deg, #1e1b4b 0%, #2e1065 50%, #500724 100%);
+  --deco-1: #8b5cf6;
+  --deco-2: #ec4899;
+  --deco-3: #0ea5e9;
+  --deco-4: #f59e0b;
+  --deco-5: #14b8a6;
+}
+
+.bg-hero {
+  background: var(--hero);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--button-from), var(--button-to));
+  color: var(--on-accent);
 }
 
 @layer base {
