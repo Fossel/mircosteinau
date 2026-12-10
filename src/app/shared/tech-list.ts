@@ -1,5 +1,6 @@
-import { Component, input, InputSignal } from '@angular/core';
+import { Component, computed, input, InputSignal, Signal } from '@angular/core';
 import { AbbrPipe } from './abbr';
+import { CHIP_CLASSES, Tone } from './tones';
 
 /** Liste von Technologien als „Chips“; Abkürzungen werden ausgeschrieben (<abbr>). */
 @Component({
@@ -9,7 +10,8 @@ import { AbbrPipe } from './abbr';
     <ul class="flex flex-wrap gap-2" [attr.aria-label]="label()">
       @for (item of items(); track item) {
         <li
-          class="rounded-full bg-chip px-3 py-1 font-mono text-sm text-on-chip"
+          class="rounded-full px-3 py-1 text-sm font-semibold"
+          [class]="chipClass()"
           [innerHTML]="item | abbr"
         ></li>
       }
@@ -19,4 +21,6 @@ import { AbbrPipe } from './abbr';
 export class TechList {
   readonly items: InputSignal<string[]> = input.required<string[]>();
   readonly label: InputSignal<string> = input<string>('Technologien');
+  readonly tone: InputSignal<Tone> = input<Tone>('violet');
+  protected readonly chipClass: Signal<string> = computed(() => CHIP_CLASSES[this.tone()]);
 }

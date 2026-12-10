@@ -1,6 +1,6 @@
 # mircosteinau.de
 
-Persönliche Webseite von Mirco Steinau, Full-Stack-Entwickler. Angular mit statischem
+Persönliche Webseite von Mirco Steinau, Frontend-Entwickler. Angular mit statischem
 Prerendering, Tailwind CSS, hellem und dunklem Design, barrierefrei nach WCAG 2.2 AAA, Push-to-Deploy auf einen netcup-V-Server und AI Skills für die Pflege
 mit Claude Code.
 
@@ -23,7 +23,7 @@ Alle Inhalte liegen in `src/content/`:
 
 Am einfachsten mit Claude Code im Repo, zum Beispiel:
 
-> Füg mein Projekt aquariumhelfer.de hinzu.
+> Füg mein neues Projekt hinzu: <Link zum Repo>.
 > Ich habe einen neuen Job, aktualisiere meinen Werdegang.
 > Welche Platzhalter sind noch offen?
 
