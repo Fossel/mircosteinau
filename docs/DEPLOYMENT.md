@@ -1,18 +1,18 @@
 # Deployment und Einrichtung
 
-Ziel: `https://mircosteinau.de` läuft als Docker-Container auf dem netcup-V-Server. Jeder Push
+Ziel: `https://www.mircosteinau.de` läuft als Docker-Container auf dem netcup-V-Server. Jeder Push
 auf `main` deployed automatisch, genau wie beim Turnierplaner. Deployed wird nur, wenn vorher
 alle Prüfungen grün sind (Job `verify` in `.github/workflows/deploy.yml`: Format, Lint,
 Repo-Check, Tests, Build, Barrierefreiheit).
 
-| Was             | Wert                                                          |
-| --------------- | ------------------------------------------------------------- |
-| Branch          | `main`                                                        |
-| Domain          | `mircosteinau.de` (`www.` leitet um)                          |
-| Server          | `185.163.116.157` / `2a03:4000:3b:f50::1` (wie Turnierplaner) |
-| Server-Checkout | `/opt/mircosteinau`                                           |
-| lokaler Port    | `127.0.0.1:8090` (Turnierplaner belegt 8081/8082)             |
-| Health-Check    | `http://127.0.0.1:8090/healthz`                               |
+| Was             | Wert                                                               |
+| --------------- | ------------------------------------------------------------------ |
+| Branch          | `main`                                                             |
+| Domain          | `www.mircosteinau.de` (ohne `www` und `http://` leiten per 301 um) |
+| Server          | `185.163.116.157` / `2a03:4000:3b:f50::1` (wie Turnierplaner)      |
+| Server-Checkout | `/opt/mircosteinau`                                                |
+| lokaler Port    | `127.0.0.1:8090` (Turnierplaner belegt 8081/8082)                  |
+| Health-Check    | `http://127.0.0.1:8090/healthz`                                    |
 
 Die Einrichtung ist einmalig. Der Turnierplaner läuft auf demselben Server: Docker, Nginx,
 Certbot und der Deploy-Benutzer sind schon da.
@@ -85,9 +85,19 @@ Certbot erneuert das Zertifikat automatisch über seinen System-Timer
 Prüfen:
 
 ```bash
-curl -sI https://mircosteinau.de | head -1          # HTTP/2 200
-curl -sI https://www.mircosteinau.de | grep -i ^location   # https://mircosteinau.de/
-curl -sI http://mircosteinau.de | grep -i ^location        # https://mircosteinau.de/
+curl -sI https://www.mircosteinau.de | head -1                 # HTTP/2 200
+curl -sI https://mircosteinau.de/impressum | grep -i ^location # https://www.mircosteinau.de/impressum
+curl -sI http://mircosteinau.de | grep -i ^location            # https://www.mircosteinau.de/
+```
+
+### Nginx-Vorlage geändert?
+
+Der Deploy-Workflow baut nur den Container neu. Ändert sich `docker/server/mircosteinau.de.conf`,
+muss sie nach dem Deploy einmal von Hand übernommen werden:
+
+```bash
+sudo install -m 644 /opt/mircosteinau/docker/server/mircosteinau.de.conf /etc/nginx/sites-available/mircosteinau.de
+sudo nginx -t && sudo systemctl reload nginx
 ```
 
 ## 5. GitHub-Secrets für das automatische Deployment

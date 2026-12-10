@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Persönliche Webseite von Mirco Steinau: **https://mircosteinau.de**.
+Persönliche Webseite von Mirco Steinau: **https://www.mircosteinau.de** (ohne `www` leitet um).
 Diese Datei gilt für alle, die hier arbeiten: Menschen und alle KI-Tools (Claude Code, Codex,
 Copilot, Cursor, Gemini …). Festgelegt von Mirco.
 

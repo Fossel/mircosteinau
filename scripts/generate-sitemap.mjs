@@ -3,7 +3,7 @@
 import { readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
-const SITE_URL = 'https://mircosteinau.de';
+const SITE_URL = 'https://www.mircosteinau.de';
 const distDir = process.argv[2];
 if (!distDir) {
   console.error('Aufruf: node scripts/generate-sitemap.mjs <dist/browser>');
