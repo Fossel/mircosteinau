@@ -11,6 +11,7 @@ import {
 import { filter } from 'rxjs';
 import { profile } from '@content/content';
 import { Profile } from '@content/types';
+import { LinkHint } from '@shared/link-hint';
 import { ThemeToggle } from '@shared/theme-toggle';
 
 interface NavItem {
@@ -20,7 +21,7 @@ interface NavItem {
 
 @Component({
   selector: 'ms-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, ThemeToggle],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, ThemeToggle, LinkHint],
   templateUrl: './app.html',
 })
 export class App {

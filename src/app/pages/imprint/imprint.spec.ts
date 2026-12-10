@@ -33,6 +33,12 @@ describe('Imprint', () => {
     expect(el.textContent).toContain('Hude');
   });
 
+  it('verlinkt die formale Kontaktadresse kontakt@mircosteinau.de', () => {
+    const link: HTMLAnchorElement | null = el.querySelector('a[href^="mailto:"]');
+    expect(link?.getAttribute('href')).toBe('mailto:kontakt@mircosteinau.de');
+    expect(link?.textContent?.trim()).toBe('kontakt@mircosteinau.de (öffnet dein E-Mail-Programm)');
+  });
+
   it('schreibt Abkürzungen der Gesetze aus', () => {
     expect(el.querySelector('abbr[title]')).not.toBeNull();
   });

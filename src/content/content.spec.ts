@@ -106,6 +106,13 @@ describe('Inhalte', () => {
     });
   });
 
+  describe('E-Mail-Adressen', () => {
+    it('nutzt hallo@ für den persönlichen Kontakt und kontakt@ für Impressum und Datenschutz', () => {
+      expect(profile.email).toBe('hallo@mircosteinau.de');
+      expect(profile.legalEmail).toBe('kontakt@mircosteinau.de');
+    });
+  });
+
   describe('Platzhalter', () => {
     it('werden erkannt', () => {
       expect(isPlaceholder(placeholder('E-Mail'))).toBe(true);

@@ -16,11 +16,7 @@ const STYLES: Record<ProjectStatus, string> = {
 
 @Component({
   selector: 'ms-status-badge',
-  template: `<span
-    class="inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-sm font-semibold"
-    [class]="style()"
-    ><span class="sr-only">Status: </span>{{ label() }}</span
-  >`,
+  templateUrl: './status-badge.html',
 })
 export class StatusBadge {
   readonly status: InputSignal<ProjectStatus> = input.required<ProjectStatus>();

@@ -6,17 +6,7 @@ import { CHIP_CLASSES, Tone } from '@shared/tones';
 @Component({
   selector: 'ms-tech-list',
   imports: [AbbrPipe],
-  template: `
-    <ul class="flex flex-wrap gap-2" [attr.aria-label]="label()">
-      @for (item of items(); track item) {
-        <li
-          class="rounded-full px-3 py-1 text-sm font-semibold"
-          [class]="chipClass()"
-          [innerHTML]="item | abbr"
-        ></li>
-      }
-    </ul>
-  `,
+  templateUrl: './tech-list.html',
 })
 export class TechList {
   readonly items: InputSignal<string[]> = input.required<string[]>();

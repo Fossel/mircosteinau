@@ -31,6 +31,11 @@ describe('Privacy', () => {
     expect(el.textContent).toContain('Local Storage');
   });
 
+  it('nennt beim Verantwortlichen die Adresse kontakt@mircosteinau.de', () => {
+    const link: HTMLAnchorElement | null = el.querySelector('a[href^="mailto:"]');
+    expect(link?.getAttribute('href')).toBe('mailto:kontakt@mircosteinau.de');
+  });
+
   it('verspricht keine Cookies und kein Tracking', () => {
     expect(el.textContent).toContain('keine Cookies');
   });
