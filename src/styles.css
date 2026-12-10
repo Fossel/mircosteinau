@@ -40,81 +40,99 @@
 }
 
 /*
- * Hell: ruhig und dezent, an das dunkle Design angelehnt. Kühles Grauweiß, ein einziger
- * Akzent (Violett), keine bunten Flächen. Jeder Text erreicht mindestens 7:1.
+ * Hell: sanft statt grell. Grauweiß mit leichtem Grünstich, ein einziger Akzent (Dunkelgrün),
+ * keine bunten Flächen. Jeder Text erreicht mindestens 7:1.
  */
 :root {
   color-scheme: light;
-  --page: #f8fafc; /* slate-50 */
-  --surface: #ffffff;
-  --tint: #f1f5f9; /* slate-100 */
-  --ink: #0f172a; /* slate-900, ≥ 16:1 */
-  --muted: #334155; /* slate-700, ≥ 9.4:1 */
-  --accent: #5b21b6; /* violet-800, ≥ 8.4:1 */
-  --on-accent: #ffffff; /* auf violet-800 9:1, auf indigo-900 12:1 */
-  --button-from: #5b21b6; /* violet-800 */
-  --button-to: #312e81; /* indigo-900 */
-  --line: #e2e8f0; /* slate-200 */
-  --strong-line: #5b21b6;
-  --chip: #f1f5f9;
-  --on-chip: #334155;
-  /* Im hellen Design sehen alle Chips gleich aus: dezent statt bunt. */
-  --violet-chip: #f1f5f9; /* slate-100 */
-  --on-violet-chip: #334155; /* slate-700, 9.4:1 */
-  --sky-chip: #f1f5f9;
-  --on-sky-chip: #334155;
-  --amber-chip: #f1f5f9;
-  --on-amber-chip: #334155;
-  --mint-chip: #f1f5f9;
-  --on-mint-chip: #334155;
-  --rose-chip: #f1f5f9;
-  --on-rose-chip: #334155;
-  --hero: linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%); /* weiß → violet-50 */
-  --deco-1: #8b5cf6; /* violet-500 */
-  --deco-2: #6366f1; /* indigo-500 */
-  --deco-3: #8b5cf6;
-  --deco-4: #a5b4fc; /* indigo-300 */
-  --deco-5: #8b5cf6;
+  --page: #eef2ef; /* Grauweiß, leicht grün */
+  --surface: #f7f9f7;
+  --tint: #e2e9e4;
+  --ink: #14201b; /* ≥ 13.6:1 */
+  --muted: #33433c; /* ≥ 8.5:1 */
+  --accent: #174f3b; /* Dunkelgrün, ≥ 7.7:1 */
+  --on-accent: #ffffff; /* auf #174f3b 9.5:1, auf #0f3a2b ≥ 12:1 */
+  --button-from: #174f3b;
+  --button-to: #0f3a2b;
+  --line: #d3ddd7;
+  --strong-line: #174f3b;
+  --chip: #e2e9e4;
+  --on-chip: #33433c; /* 8.5:1 */
+  /* Alle Chips sehen gleich aus: dezent statt bunt. */
+  --violet-chip: #e2e9e4;
+  --on-violet-chip: #33433c;
+  --sky-chip: #e2e9e4;
+  --on-sky-chip: #33433c;
+  --amber-chip: #e2e9e4;
+  --on-amber-chip: #33433c;
+  --mint-chip: #e2e9e4;
+  --on-mint-chip: #33433c;
+  --rose-chip: #e2e9e4;
+  --on-rose-chip: #33433c;
+  --hero: linear-gradient(135deg, #f7f9f7 0%, #e6eee8 100%);
+  --deco-1: #3f8f6f;
+  --deco-2: #2f6f57;
+  --deco-3: #3f8f6f;
+  --deco-4: #8fbfa8;
+  --deco-5: #3f8f6f;
   --deco-opacity: 0;
 }
 
 /*
- * Dunkel: schlicht und elegant. Nachtblau statt Schwarz, ein einziger Akzent (Violett), keine
- * bunten Flächen und keine Farbkreise. Jeder Text erreicht mindestens 7:1.
+ * Dunkel: schlicht und elegant. Tiefes Tannengrün statt Schwarz, ein einziger Akzent (Mintgrün),
+ * keine bunten Flächen und keine Farbkreise. Jeder Text erreicht mindestens 7:1.
  */
 .dark {
   color-scheme: dark;
-  --page: #0f172a; /* slate-900 */
-  --surface: #1e293b; /* slate-800 */
-  --tint: #1e1b4b; /* indigo-950 */
-  --ink: #f8fafc;
-  --muted: #cbd5e1; /* slate-300, ≥ 9.8:1 */
-  --accent: #c4b5fd; /* violet-300, ≥ 7.9:1 */
-  --on-accent: #0f172a; /* auf violet-300 9.6:1 */
-  --button-from: #c4b5fd; /* einfarbig violet-300 */
-  --button-to: #c4b5fd;
-  --line: #334155;
-  --strong-line: #c4b5fd;
-  --chip: #334155; /* slate-700 */
-  --on-chip: #e2e8f0; /* slate-200, 8.3:1 */
-  /* Wie im hellen Design sehen alle Chips gleich aus: dezent statt bunt. */
-  --violet-chip: #334155;
-  --on-violet-chip: #e2e8f0;
-  --sky-chip: #334155;
-  --on-sky-chip: #e2e8f0;
-  --amber-chip: #334155;
-  --on-amber-chip: #e2e8f0;
-  --mint-chip: #334155;
-  --on-mint-chip: #e2e8f0;
-  --rose-chip: #334155;
-  --on-rose-chip: #e2e8f0;
-  --hero: linear-gradient(135deg, #1e293b 0%, #1e1b4b 100%); /* slate-800 → indigo-950 */
-  --deco-1: #a78bfa; /* violet-400 */
-  --deco-2: #818cf8; /* indigo-400 */
-  --deco-3: #a78bfa;
-  --deco-4: #6366f1; /* indigo-500 */
-  --deco-5: #a78bfa;
+  --page: #0f1a17; /* Tannengrün, sehr dunkel */
+  --surface: #172521;
+  --tint: #1b2e28;
+  --ink: #f1f6f3; /* ≥ 11:1 */
+  --muted: #c2d0c9; /* ≥ 7.6:1 */
+  --accent: #86d8b4; /* Mintgrün, ≥ 7.2:1 */
+  --on-accent: #0f1a17; /* auf #86d8b4 10.6:1 */
+  --button-from: #86d8b4; /* einfarbig */
+  --button-to: #86d8b4;
+  --line: #2a3e37;
+  --strong-line: #86d8b4;
+  --chip: #253a33;
+  --on-chip: #dbe7e1; /* 9.5:1 */
+  /* Alle Chips sehen gleich aus: dezent statt bunt. */
+  --violet-chip: #253a33;
+  --on-violet-chip: #dbe7e1;
+  --sky-chip: #253a33;
+  --on-sky-chip: #dbe7e1;
+  --amber-chip: #253a33;
+  --on-amber-chip: #dbe7e1;
+  --mint-chip: #253a33;
+  --on-mint-chip: #dbe7e1;
+  --rose-chip: #253a33;
+  --on-rose-chip: #dbe7e1;
+  --hero: linear-gradient(135deg, #172521 0%, #122520 100%);
+  --deco-1: #6cc59e;
+  --deco-2: #4fa883;
+  --deco-3: #6cc59e;
+  --deco-4: #3a8a6a;
+  --deco-5: #6cc59e;
   --deco-opacity: 0;
+}
+
+/*
+ * Weicher Wechsel zwischen Hell und Dunkel: Der ThemeService setzt die Klasse kurz beim
+ * Umschalten. Nur ohne Wunsch nach reduzierter Bewegung (WCAG 2.3.3).
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .theme-fade,
+  .theme-fade *,
+  .theme-fade *::before,
+  .theme-fade *::after {
+    transition:
+      background-color 400ms ease,
+      border-color 400ms ease,
+      color 400ms ease,
+      fill 400ms ease,
+      outline-color 400ms ease !important;
+  }
 }
 
 .bg-hero {
