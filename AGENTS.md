@@ -63,19 +63,24 @@ Inhalte gehören in `src/content/`, nicht in Templates. Templates lesen nur dara
    Niemand pusht direkt auf `main` oder `develop`. Jede Aufgabe bekommt ein Ticket in `tickets/`
    und einen eigenen Branch `feature/NN-<thema>` von `develop`; der Pull Request geht nach
    `develop`. `develop` nach `main` mergt Mirco selbst.
-3. **Nie alleine mergen.** Ein Pull Request wird nur mit Mircos ausdrücklichem OK gemergt.
-4. **Test und grüner Build.** Jede Komponente, jeder Pipe und jeder Service hat eine eigene
+3. **Nur rebasen, keine Merge-Commits.** Ist `develop` weiter, wird der Feature-Branch auf
+   `origin/develop` gerebased (`git rebase origin/develop`, danach
+   `git push --force-with-lease`), nie `develop` hineingemergt. PRs werden nur per
+   „Rebase and merge“ übernommen, nicht per Merge-Commit oder Squash. Force-Push nur auf den
+   eigenen Feature-Branch, nie auf `develop` oder `main`.
+4. **Nie alleine mergen.** Ein Pull Request wird nur mit Mircos ausdrücklichem OK gemergt.
+5. **Test und grüner Build.** Jede Komponente, jeder Pipe und jeder Service hat eine eigene
    `*.spec.ts` daneben (Vitest; Mocks mit `vi.fn`, `vi.spyOn`, `vi.stubGlobal`). Neue oder
    geänderte Logik bekommt einen Test. Vor jedem PR muss `npm run verify` (Format, Lint,
    Repo-Check, Tests, Build inkl. CSP-Check) grün sein.
-5. **Nichts erfinden.** Fakten über Mirco (Arbeitgeber, Abschlüsse, Zahlen, Kunden) nur
+6. **Nichts erfinden.** Fakten über Mirco (Arbeitgeber, Abschlüsse, Zahlen, Kunden) nur
    übernehmen, wenn Mirco sie genannt hat oder sie belegbar sind. Sonst `placeholder('…')`
    verwenden und Mirco fragen.
-6. **Keine Secrets, keine externen Tracker oder Schriften.** Die Seite lädt nichts von fremden
+7. **Keine Secrets, keine externen Tracker oder Schriften.** Die Seite lädt nichts von fremden
    Servern; das steht so in der Datenschutzerklärung. Neue externe Quellen brauchen eine
    Anpassung der CSP in `docker/nginx.conf` und der Datenschutzerklärung.
-7. **Sprache:** Seiteninhalte und Commit-Messages auf Deutsch, du-Form auf der Seite.
-8. **Barrierefreiheit WCAG 2.2 AAA, ohne Ausnahme.** Konkret:
+8. **Sprache:** Seiteninhalte und Commit-Messages auf Deutsch, du-Form auf der Seite.
+9. **Barrierefreiheit WCAG 2.2 AAA, ohne Ausnahme.** Konkret:
    - Farben nur aus den Tokens in `src/styles.css` (`text-ink`, `text-muted`, `text-accent`,
      `bg-page`, `bg-surface`, `bg-hero`, `btn-primary`, Chip-Töne aus `tones.ts` …). Jede
      Text/Hintergrund-Kombination ≥ 7:1, in Hell **und** Dunkel, auch auf Verläufen. Neue Farben
@@ -89,19 +94,19 @@ Inhalte gehören in `src/content/`, nicht in Templates. Templates lesen nur dara
    - Einfache Sprache, kurze Sätze.
    - Vor dem PR `npm run a11y` (axe-core, alle WCAG-2.2-Regeln bis AAA, Hell und Dunkel,
      Desktop und Handy): 0 Verstöße. CI prüft das bei jedem PR.
-9. **Imports immer über Pfad-Aliase, nie relativ** (`./`, `../` verbietet ESLint):
+10. **Imports immer über Pfad-Aliase, nie relativ** (`./`, `../` verbietet ESLint):
 
-   | Alias        | Ordner             |
-   | ------------ | ------------------ |
-   | `@app/*`     | `src/app/*`        |
-   | `@pages/*`   | `src/app/pages/*`  |
-   | `@shared/*`  | `src/app/shared/*` |
-   | `@content/*` | `src/content/*`    |
+| Alias        | Ordner             |
+| ------------ | ------------------ |
+| `@app/*`     | `src/app/*`        |
+| `@pages/*`   | `src/app/pages/*`  |
+| `@shared/*`  | `src/app/shared/*` |
+| `@content/*` | `src/content/*`    |
 
-   Beispiel: `import { profile } from '@content/content';`. Neuer Ordner mit eigenem Alias →
-   in `tsconfig.json` unter `paths` eintragen.
+Beispiel: `import { profile } from '@content/content';`. Neuer Ordner mit eigenem Alias →
+in `tsconfig.json` unter `paths` eintragen.
 
-10. **Private Daten:** Telefonnummer, Geburtsdatum und Familienstand gehören nicht auf die Seite.
+11. **Private Daten:** Telefonnummer, Geburtsdatum und Familienstand gehören nicht auf die Seite.
 
 ## Befehle
 
@@ -124,11 +129,12 @@ npm run placeholders      # offene Platzhalter auflisten
 2. Ticket anlegen: tickets/NN-kurzer-titel.md (Vorlage tickets/_vorlage.md, NN = nächste Nummer).
 3. git fetch origin && git checkout -b feature/NN-kurzer-titel origin/develop
 4. Aufgaben aus dem Ticket umsetzen, Tests schreiben, Haken im Ticket setzen.
-5. npm run verify und npm run a11y grün (0 Verstöße).
+5. Vor dem Push auf den neuesten Stand rebasen: git fetch origin && git rebase origin/develop
+   npm run verify und npm run a11y grün (0 Verstöße).
 6. Pushen, Pull Request nach develop öffnen (Titel "NN – Titel", Ticket verlinkt).
 7. Den PR selbst reviewen (Skill pr-review): Ticket vollständig? Regeln eingehalten? AAA? Tests?
    Befunde beheben, Ergebnis als Kommentar in den PR.
-8. Mirco prüft und merged. develop → main (live) mergt Mirco selbst.
+8. Mirco prüft und übernimmt per "Rebase and merge". develop → main (live) macht Mirco selbst.
 ```
 
 Details: `.agents/skills/ticket-umsetzen/SKILL.md` und `.agents/skills/pr-review/SKILL.md`.

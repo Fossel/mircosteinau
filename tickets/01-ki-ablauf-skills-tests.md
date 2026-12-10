@@ -25,6 +25,7 @@ ob alles umgesetzt ist. Immer: AAA, Tests vorhanden und grün.
       passt (`npm run check:repo`)
 - [x] `npm run a11y`: axe-core-Prüfung aller Seiten (Hell/Dunkel, Desktop/Handy) als Skript im
       Repo, läuft in CI und vor dem Deploy
+- [x] Nachtrag Mirco: nur rebasen, keine Merge-Commits (AGENTS.md, Skills, Review-Check, CI-Prüfung)
 - [x] CI prüft auch Pushes auf `develop` (war schon so, geprüft)
 
 ## Fertig, wenn

@@ -22,6 +22,8 @@ Ein Review ändert nichts am Ziel des Tickets; es prüft, ob es erreicht ist.
 - [ ] Jede Aufgabe aus dem Ticket ist im Diff umgesetzt (Aufgabe für Aufgabe abhaken).
 - [ ] Nichts Unverlangtes dabei (keine Nebenbaustellen ohne Notiz im Ticket).
 - [ ] Ticket-Status `im Review`, PR-Nummer eingetragen; Branch `feature/NN-…`, Ziel `develop`.
+- [ ] Branch sitzt auf dem aktuellen `origin/develop` (gerebased), keine Merge-Commits im PR:
+      `git log --merges origin/develop..HEAD` ist leer.
 
 **Tests und Build**
 
