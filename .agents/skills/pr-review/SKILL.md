@@ -1,27 +1,29 @@
 ---
 name: pr-review
-description: Reviewt einen Pull Request für mircosteinau.de gegen sein Ticket und die Regeln aus AGENTS.md – Vollständigkeit, Tests, WCAG 2.2 AAA, Typen, Imports, Inhalte, Sicherheit – und schreibt das Ergebnis als Kommentar in den PR. Verwenden nach jedem eigenen PR (Schritt 6 von ticket-umsetzen) und bei „review den PR“, „prüf MR/PR #…“.
+description: Reviewt einen Pull Request für mircosteinau.de gegen sein GitHub Issue (Ticket) und die Regeln aus AGENTS.md – Vollständigkeit, Tests, WCAG 2.2 AAA, Typen, Imports, Inhalte, Sicherheit – und schreibt das Ergebnis als Kommentar in den PR. Verwenden nach jedem eigenen PR (Schritt 6 von ticket-umsetzen) und bei „review den PR“, „prüf MR/PR #…“.
 ---
 
 # PR-Review
 
 Gilt für jedes KI-Tool und für Menschen. Ziel: Mirco soll nur noch freigeben müssen.
-Ein Review ändert nichts am Ziel des Tickets; es prüft, ob es erreicht ist.
+Ein Review ändert nichts am Ziel des Issues; es prüft, ob es erreicht ist.
 
 ## 1. Material sammeln
 
 - PR-Diff gegen `develop`: `git fetch origin && git diff origin/develop...HEAD`
   (oder über die GitHub-Oberfläche/API).
-- Das Ticket `tickets/NN-….md`, auf das der PR verweist. Fehlt es → Befund „Ticket fehlt“.
+- Das Issue, das der PR mit `Closes #N` schließt: `gh issue view N` bzw.
+  `gh api repos/Fossel/mircosteinau/issues/N`. Fehlt der Verweis → Befund „Issue fehlt“.
 - `AGENTS.md` (Regeln).
 
 ## 2. Prüfen – jede Zeile mit Ergebnis
 
-**Ticket**
+**Issue**
 
-- [ ] Jede Aufgabe aus dem Ticket ist im Diff umgesetzt (Aufgabe für Aufgabe abhaken).
-- [ ] Nichts Unverlangtes dabei (keine Nebenbaustellen ohne Notiz im Ticket).
-- [ ] Ticket-Status `im Review`, PR-Nummer eingetragen; Branch `feature/NN-…`, Ziel `develop`.
+- [ ] Jede Aufgabe aus dem Issue ist im Diff umgesetzt (Aufgabe für Aufgabe abhaken).
+- [ ] Nichts Unverlangtes dabei (keine Nebenbaustellen ohne Notiz im Issue).
+- [ ] PR-Text beginnt mit `Closes #N`; Branch `feature/N-…` mit derselben Nummer; Ziel `develop`.
+- [ ] Erledigte Punkte im Issue abgehakt.
 - [ ] Branch sitzt auf dem aktuellen `origin/develop` (gerebased), keine Merge-Commits im PR:
       `git log --merges origin/develop..HEAD` ist leer.
 
@@ -62,11 +64,11 @@ Ein Review ändert nichts am Ziel des Tickets; es prüft, ob es erreicht ist.
 ## 4. Ergebnis in den PR schreiben
 
 ```markdown
-## Review gegen Ticket NN
+## Review gegen Issue #N
 
 **Ergebnis:** bereit für Mirco | Änderungen nötig
 
-### Ticket
+### Issue
 
 - [x] Aufgabe 1 … (Datei/Stelle)
 - [ ] Aufgabe 2 … fehlt: …

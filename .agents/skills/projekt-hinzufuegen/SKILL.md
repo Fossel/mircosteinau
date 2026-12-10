@@ -48,6 +48,6 @@ ergänzen). Optional mit
 
 ## 4. Abschließen
 
-Ablauf aus dem Skill `ticket-umsetzen`: Ticket `tickets/NN-projekt-<slug>.md`, Branch
-`feature/NN-projekt-<slug>` von `develop`, Commit z. B. „Projekt <Titel> hinzugefügt“, Pull
+Ablauf aus dem Skill `ticket-umsetzen`: GitHub Issue, Branch
+`feature/<nr>-projekt-<slug>` von `develop`, Commit z. B. „Projekt <Titel> hinzugefügt“, Pull
 Request nach `develop`, danach Skill `pr-review`. Nicht selbst mergen.
