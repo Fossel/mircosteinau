@@ -27,9 +27,10 @@ Nutze sie, wenn eine Aufgabe dazu passt:
 - Tailwind CSS 4 (+ `@tailwindcss/typography` für Markdown-Texte)
 - Projekttexte in Markdown über `marked` (Zwischenüberschriften ab `##`)
 - Helles und dunkles Design über CSS-Variablen in `src/styles.css` (Klasse `dark` am `<html>`).
-  **Startdesign folgt der Systemeinstellung**, der Schalter überschreibt das (gespeichert). Dunkel darf bunt sein (Töne aus
-  `src/app/shared/tones.ts`); Hell bleibt bewusst ruhig: Grauweiß, ein Violett-Akzent, keine
-  bunten Flächen (Mircos Wunsch).
+  **Startdesign folgt der Systemeinstellung**, der Schalter überschreibt das (gespeichert). Beide Designs sind bewusst
+  schlicht und elegant: Hell in Grauweiß, Dunkel in Nachtblau, jeweils ein Violett-Akzent, keine
+  bunten Flächen (Mircos Wunsch). Die Töne aus `src/app/shared/tones.ts` bleiben als Struktur,
+  zeigen aber in beiden Designs dieselbe dezente Chip-Farbe.
 - Tests: Vitest über `ng test`
 - Auslieferung: Nginx im Docker-Container, Host-Nginx mit Let's Encrypt auf dem netcup-V-Server
 
