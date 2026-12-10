@@ -5,8 +5,8 @@ export type Theme = 'light' | 'dark';
 export const THEME_STORAGE_KEY: string = 'theme';
 
 /**
- * Hell/Dunkel-Umschaltung. Hell ist Standard (Mircos Wunsch: freundlich). Dunkel gilt nur, wenn
- * jemand es gewählt hat; das setzt ein kleines Skript in index.html schon vor dem ersten Zeichnen. Dieser Service liest den Stand aus
+ * Hell/Dunkel-Umschaltung. Dunkel ist Standard (Mircos Wunsch). Hell gilt nur, wenn jemand es
+ * gewählt hat; das setzt ein kleines Skript in index.html schon vor dem ersten Zeichnen. Dieser Service liest den Stand aus
  * und speichert jede Änderung.
  */
 @Injectable({ providedIn: 'root' })
