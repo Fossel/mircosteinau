@@ -1,6 +1,6 @@
 ---
 name: ticket-umsetzen
-description: Setzt jede neue Aufgabe von Mirco nach festem Ablauf um – GitHub Issue als Ticket anlegen, Branch feature/<nr>-… von develop, umsetzen mit Vitest-Tests, AAA prüfen, auf develop rebasen, Pull Request nach develop mit „Closes #nr“, danach Review mit pr-review. Verwenden bei jeder Änderungs- oder Feature-Anfrage („bau…“, „ändere…“, „füg … hinzu“).
+description: Setzt jede neue Aufgabe von Mirco nach festem Ablauf um – GitHub Issue als Ticket anlegen, Branch feature/<nr>-… von develop, umsetzen mit Vitest-Tests, AAA prüfen, auf develop rebasen, Pull Request nach develop mit „Closes #nr“, danach Review mit pr-review; nach dem Merge wird das Issue geschlossen. Verwenden bei jeder Änderungs- oder Feature-Anfrage („bau…“, „ändere…“, „füg … hinzu“).
 ---
 
 # Ticket umsetzen
@@ -78,8 +78,7 @@ Dunkel ansehen (Screenshot), Tastaturbedienung und Fokus prüfen.
 1. Pushen: `git push -u origin feature/N-kurzer-titel`.
 2. PR **nach `develop`** öffnen (Vorlage `.github/pull_request_template.md`). Titel wie das
    Issue. Beschreibung:
-   - erste Zeile `Closes #N`. GitHub schließt das Issue automatisch, sobald die Änderung
-     über `develop` nach `main` kommt, also live ist.
+   - erste Zeile `Closes #N`. Darüber wird das Issue nach dem Merge geschlossen (Schritt 7).
    - Was geändert wurde, in kurzen Punkten
    - Wie geprüft wurde (verify, a11y, ggf. Screenshots)
    - Offene Punkte / Fragen an Mirco
@@ -89,6 +88,21 @@ Dunkel ansehen (Screenshot), Tastaturbedienung und Fokus prüfen.
 
 Direkt danach den Skill `pr-review` auf den eigenen PR anwenden. Gefundene Probleme auf
 demselben Branch beheben, erneut prüfen, Ergebnis als Kommentar in den PR schreiben.
+
+## 7. Nach dem Merge: Issue schließen
+
+Sobald Mirco den PR nach `develop` gemergt hat, schließt der Workflow
+`.github/workflows/close-issues.yml` jedes Issue aus `Closes #N` mit einem Kommentar.
+
+Ist das Issue danach noch offen (z. B. fehlte `Closes #N` oder der Workflow ist rot), von Hand
+schließen:
+
+```bash
+gh pr view <pr-nr> --json state --jq .state     # muss MERGED sein
+gh issue close N --reason completed --comment "Erledigt mit #<pr-nr> (gemergt nach develop)."
+```
+
+Nie ein Issue schließen, dessen PR noch offen ist oder ohne Merge geschlossen wurde.
 
 ## Nie
 
