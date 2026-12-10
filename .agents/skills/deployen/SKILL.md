@@ -10,7 +10,7 @@ description: Bringt Änderungen an mircosteinau.de live und prüft oder reparier
 ```text
 feature/<nr>-… ──PR──► develop ──(Mirco merged develop → main)──► Push auf main
   └─► .github/workflows/deploy.yml
-        1. verify: npm ci, check, test, build
+        1. verify: npm ci, check, test, build, a11y (rot → kein Deploy)
         2. deploy: SSH auf den V-Server → /opt/mircosteinau
            git reset --hard origin/main → docker compose up -d --build
            → wartet auf http://127.0.0.1:8090/healthz
@@ -41,11 +41,11 @@ curl -sI https://mircosteinau.de | head -1
 
 | Symptom                              | Ursache / Lösung                                                                                             |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| Warnung „Deployment übersprungen“    | Repository-Secrets `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY` fehlen (Settings → Secrets and variables → Actions) |
+| „Repository-Secret … fehlt“          | Repository-Secrets `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY` fehlen (Settings → Secrets and variables → Actions) |
 | `verify` rot                         | lokal `npm run verify` ausführen und Fehler beheben                                                          |
 | Build meldet fehlenden CSP-Hash      | genannten Hash in `docker/nginx.conf` bei `script-src` eintragen                                             |
 | `Permission denied (publickey)`      | Public Key fehlt in `~/.ssh/authorized_keys` des Deploy-Users                                                |
-| `git fetch` scheitert auf dem Server | Deploy-Key des Servers fehlt im GitHub-Repo (Settings → Deploy keys)                                         |
+| `git fetch` scheitert auf dem Server | Remote im Checkout prüfen: `https://github.com/Fossel/mircosteinau.git` (Repo öffentlich, kein Key nötig)    |
 | Health-Check läuft in Timeout        | auf dem Server `cd /opt/mircosteinau && docker compose logs --tail=100`                                      |
 | Seite 502                            | Container läuft nicht: `docker compose ps`; Port 8090 in Host-Nginx und Compose gleich?                      |
 

@@ -43,27 +43,20 @@ jobs:
       HTTP_PORT: '8090'
 
     steps:
-      - name: Check secrets
-        id: secrets
-        run: |
-          if [ -z "${VPS_HOST}" ] || [ -z "${VPS_USER}" ] || [ -z "${VPS_SSH_KEY}" ]; then
-            echo "::warning::VPS_HOST, VPS_USER oder VPS_SSH_KEY fehlt – Deployment übersprungen (siehe docs/DEPLOYMENT.md)."
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Prepare SSH
-        if: steps.secrets.outputs.ready == 'true'
         run: |
           set -euo pipefail
+          # Fehlt ein Secret, wird der Lauf rot (wie beim Turnierplaner) statt still zu überspringen.
+          : "${VPS_HOST:?Repository-Secret VPS_HOST fehlt (siehe docs/DEPLOYMENT.md)}"
+          : "${VPS_USER:?Repository-Secret VPS_USER fehlt (siehe docs/DEPLOYMENT.md)}"
+          : "${VPS_SSH_KEY:?Repository-Secret VPS_SSH_KEY fehlt (siehe docs/DEPLOYMENT.md)}"
+
           install -d -m 700 "${RUNNER_TEMP}/ssh"
           printf '%s\n' "${VPS_SSH_KEY}" > "${RUNNER_TEMP}/ssh/id_ed25519"
           chmod 600 "${RUNNER_TEMP}/ssh/id_ed25519"
           ssh-keyscan -T 10 -H "${VPS_HOST}" > "${RUNNER_TEMP}/ssh/known_hosts"
 
       - name: Deploy
-        if: steps.secrets.outputs.ready == 'true'
         run: |
           ssh -i "${RUNNER_TEMP}/ssh/id_ed25519" \
             -o UserKnownHostsFile="${RUNNER_TEMP}/ssh/known_hosts" \

@@ -1,41 +1,48 @@
 # Deployment und Einrichtung
 
 Ziel: `https://mircosteinau.de` läuft als Docker-Container auf dem netcup-V-Server. Jeder Push
-auf `main` deployed automatisch, genau wie beim Turnierplaner.
+auf `main` deployed automatisch, genau wie beim Turnierplaner. Deployed wird nur, wenn vorher
+alle Prüfungen grün sind (Job `verify` in `.github/workflows/deploy.yml`: Format, Lint,
+Repo-Check, Tests, Build, Barrierefreiheit).
 
-| Was | Wert |
-| --- | --- |
-| Branch | `main` |
-| Domain | `mircosteinau.de` (+ `www.` leitet um) |
-| Server-Checkout | `/opt/mircosteinau` |
-| lokaler Port | `127.0.0.1:8090` (Turnierplaner belegt 8081/8082) |
-| Health-Check | `http://127.0.0.1:8090/healthz` |
+| Was             | Wert                                                          |
+| --------------- | ------------------------------------------------------------- |
+| Branch          | `main`                                                        |
+| Domain          | `mircosteinau.de` (`www.` leitet um)                          |
+| Server          | `185.163.116.157` / `2a03:4000:3b:f50::1` (wie Turnierplaner) |
+| Server-Checkout | `/opt/mircosteinau`                                           |
+| lokaler Port    | `127.0.0.1:8090` (Turnierplaner belegt 8081/8082)             |
+| Health-Check    | `http://127.0.0.1:8090/healthz`                               |
 
-Die Einrichtung ist einmalig. Läuft der Turnierplaner schon auf demselben Server, sind Docker,
-Nginx und Certbot bereits da: dann Schritt 2 überspringen.
+Die Einrichtung ist einmalig. Der Turnierplaner läuft auf demselben Server: Docker, Nginx,
+Certbot und der Deploy-Benutzer sind schon da.
+
+## Reihenfolge
+
+Erst den Server einrichten und die Secrets setzen (Schritte 1 bis 5), dann den ersten Deploy von
+Hand starten (Schritt 6). Erst danach `develop` nach `main` bringen. Fehlen Secrets oder der
+Server-Checkout, wird der Deploy-Lauf rot.
 
 ## 1. DNS bei Host Europe
 
-Im Host-Europe-KIS: **Produktverwaltung → Domain → mircosteinau.de → DNS-Einstellungen
-(Namensserver/DNS-Einträge bearbeiten)**.
+Im Host-Europe-KIS: **Produktverwaltung → Domain → mircosteinau.de → DNS-Einstellungen**.
 
-| Typ | Name | Wert |
-| --- | --- | --- |
-| A | `@` (bzw. leer / `mircosteinau.de`) | IPv4 des netcup-Servers |
-| A | `www` | IPv4 des netcup-Servers |
-| AAAA | `@` | IPv6 des netcup-Servers (falls vorhanden) |
-| AAAA | `www` | IPv6 des netcup-Servers (falls vorhanden) |
+| Typ  | Name  | Wert                  |
+| ---- | ----- | --------------------- |
+| A    | `@`   | `185.163.116.157`     |
+| AAAA | `@`   | `2a03:4000:3b:f50::1` |
+| A    | `www` | `185.163.116.157`     |
+| AAAA | `www` | `2a03:4000:3b:f50::1` |
 
-Vorhandene A/AAAA-Einträge (z. B. Host-Europe-Parkseite) für `@` und `www` löschen. MX-Einträge
-für E-Mail nicht anfassen. Die IP steht im netcup-SCP unter dem Server. Prüfen (dauert meist
-Minuten, maximal einige Stunden):
+Andere A/AAAA-Einträge für `@` und `www` (z. B. Parkseite) löschen. MX-Einträge nicht anfassen.
+Weiter erst, wenn beide Namen antworten:
 
 ```bash
 dig +short mircosteinau.de
 dig +short www.mircosteinau.de
 ```
 
-## 2. Server-Grundausstattung (nur falls noch nicht vorhanden)
+## 2. Server-Grundausstattung (nur auf einem neuen Server)
 
 ```bash
 sudo apt update
@@ -46,48 +53,27 @@ sudo ufw allow OpenSSH && sudo ufw allow 'Nginx Full' && sudo ufw enable
 
 Port 8090 bleibt an `127.0.0.1` gebunden und wird nicht freigegeben.
 
-## 3. Deploy-Benutzer und Checkout
+## 3. Checkout und erster Start
 
-Den Deploy-Benutzer vom Turnierplaner weiterverwenden (er ist dort `VPS_USER`) oder einen neuen
-anlegen, der in der Gruppe `docker` ist.
-
-Der Server muss das private Repo lesen dürfen. Dafür einen eigenen Schlüssel als Deploy-Key:
-
-```bash
-sudo -u DEPLOY_USER ssh-keygen -t ed25519 -f ~DEPLOY_USER/.ssh/mircosteinau_deploy -N ""
-sudo cat ~DEPLOY_USER/.ssh/mircosteinau_deploy.pub
-```
-
-Den Public Key bei GitHub unter **Fossel/mircosteinau → Settings → Deploy keys → Add deploy
-key** eintragen (Read-only). Weil GitHub denselben Deploy-Key nicht für zwei Repos erlaubt,
-in `~DEPLOY_USER/.ssh/config` einen Alias anlegen:
-
-```text
-Host github-mircosteinau
-  HostName github.com
-  User git
-  IdentityFile ~/.ssh/mircosteinau_deploy
-  IdentitiesOnly yes
-```
-
-Dann klonen:
+`DEPLOY_USER` ist der Benutzer, der beim Turnierplaner als `VPS_USER` eingetragen ist. Er ist in
+der Gruppe `docker`. Das Repo ist öffentlich: der Server klont per HTTPS, ein Deploy-Key ist
+nicht nötig.
 
 ```bash
 sudo install -d -o DEPLOY_USER -g DEPLOY_USER /opt/mircosteinau
-sudo -u DEPLOY_USER git clone --branch main git@github-mircosteinau:Fossel/mircosteinau.git /opt/mircosteinau
+sudo -u DEPLOY_USER git clone --branch main https://github.com/Fossel/mircosteinau.git /opt/mircosteinau
 cd /opt/mircosteinau && sudo -u DEPLOY_USER docker compose up -d --build
 curl --fail http://127.0.0.1:8090/healthz   # → ok
 ```
 
 ## 4. Host-Nginx und HTTPS
 
-Erst wenn das DNS auf den Server zeigt:
+Erst wenn das DNS für beide Namen auf den Server zeigt. Zuerst das Zertifikat holen, dann die
+Konfiguration aktivieren (sie verweist auf die Zertifikatsdateien, ohne sie scheitert `nginx -t`):
 
 ```bash
-# Zertifikat holen (Certbot legt dafür kurz einen eigenen Port-80-Block an)
 sudo certbot certonly --nginx -d mircosteinau.de -d www.mircosteinau.de
 
-# Site-Konfiguration aus dem Repo übernehmen
 sudo install -m 644 /opt/mircosteinau/docker/server/mircosteinau.de.conf /etc/nginx/sites-available/mircosteinau.de
 sudo ln -s /etc/nginx/sites-available/mircosteinau.de /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
@@ -96,28 +82,39 @@ sudo nginx -t && sudo systemctl reload nginx
 Certbot erneuert das Zertifikat automatisch über seinen System-Timer
 (`sudo certbot renew --dry-run` zum Testen).
 
-Danach im Browser `https://mircosteinau.de` und `https://www.mircosteinau.de` öffnen (Letzteres
-muss auf die Adresse ohne `www` umleiten).
+Prüfen:
+
+```bash
+curl -sI https://mircosteinau.de | head -1          # HTTP/2 200
+curl -sI https://www.mircosteinau.de | grep -i ^location   # https://mircosteinau.de/
+curl -sI http://mircosteinau.de | grep -i ^location        # https://mircosteinau.de/
+```
 
 ## 5. GitHub-Secrets für das automatische Deployment
 
 Unter **Fossel/mircosteinau → Settings → Secrets and variables → Actions → New repository
-secret**:
+secret** (als Repository-Secret, nicht als Environment-Secret):
 
-| Secret | Inhalt |
-| --- | --- |
-| `VPS_HOST` | IP oder Hostname des Servers (ohne `https://`, ohne Port) |
-| `VPS_USER` | Deploy-Benutzer |
+| Secret        | Inhalt                                                                              |
+| ------------- | ----------------------------------------------------------------------------------- |
+| `VPS_HOST`    | `185.163.116.157` (ohne `https://`, ohne Port)                                      |
+| `VPS_USER`    | Deploy-Benutzer                                                                     |
 | `VPS_SSH_KEY` | privater SSH-Schlüssel, dessen Public Key in `~VPS_USER/.ssh/authorized_keys` liegt |
 
-Beim Turnierplaner sind dieselben drei Werte schon hinterlegt; sie können 1:1 übernommen werden
-(Secrets lassen sich nicht auslesen, also aus der eigenen Ablage kopieren).
+Beim Turnierplaner (`Fossel/tunier-planer`) sind dieselben drei Werte hinterlegt und können 1:1
+übernommen werden. Secrets lassen sich nicht auslesen, also aus der eigenen Ablage kopieren.
+Per Kommandozeile:
 
-Solange die Secrets fehlen, überspringt der Workflow das Deployment mit einer Warnung statt rot
-zu werden.
+```bash
+gh secret set VPS_HOST -R Fossel/mircosteinau --body 185.163.116.157
+gh secret set VPS_USER -R Fossel/mircosteinau
+gh secret set VPS_SSH_KEY -R Fossel/mircosteinau < ~/.ssh/PFAD_ZUM_DEPLOY_KEY
+```
 
-Test: Unter **Actions → Deploy → Run workflow** manuell starten, oder `develop` nach `main`
-mergen.
+## 6. Erster Deploy
+
+**Actions → Deploy → Run workflow** (Branch `main`) starten. Grün heißt: Prüfungen bestanden,
+Server aktualisiert, Health-Check ok. Danach geht jeder Push auf `main` automatisch live.
 
 ## Betrieb
 
